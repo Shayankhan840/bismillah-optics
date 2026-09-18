@@ -87,9 +87,9 @@ export default function LensLab({ storeInfo }) {
 
           {/* Interactive Split View Canvas/Container */}
           <div
+            className="lens-split-stage"
             style={{
               position: "relative",
-              height: "360px",
               borderRadius: "var(--radius-md)",
               overflow: "hidden",
               border: "1px solid var(--border-glass)",
@@ -494,6 +494,22 @@ export default function LensLab({ storeInfo }) {
       </div>
 
       <style>{`
+        .lens-split-stage {
+          height: 360px;
+        }
+
+        @media (max-width: 768px) {
+          .lens-split-stage {
+            height: 290px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .lens-split-stage {
+            height: 240px;
+          }
+        }
+
         @media (min-width: 992px) {
           .lens-calculator-grid {
             grid-template-columns: 1.2fr 0.8fr !important;

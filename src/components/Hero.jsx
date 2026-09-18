@@ -33,13 +33,12 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
 
   return (
     <section
+      className="hero-section"
       style={{
         position: "relative",
         minHeight: "100vh",
         display: "flex",
         alignItems: "center",
-        paddingTop: "calc(var(--nav-height) + 40px)",
-        paddingBottom: "80px",
         overflow: "hidden"
       }}
     >
@@ -81,24 +80,25 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
           style={{
             display: "grid",
             gridTemplateColumns: "1fr",
-            gap: "48px",
+            gap: "40px",
             alignItems: "center"
           }}
           className="hero-grid"
         >
           {/* Left Column: Vision Statement & Contact CTAs */}
           <div>
-            <div className="glass-pill" style={{ marginBottom: "20px" }}>
-              <Sparkles size={16} color="var(--accent-gold)" />
+            <div className="glass-pill hero-badge-pill" style={{ marginBottom: "18px" }}>
+              <Sparkles size={15} color="var(--accent-gold)" style={{ flexShrink: 0 }} />
               <span className="text-gradient-gold">Precision Optical Care & Eyewear Studio</span>
             </div>
 
             <h1
+              className="hero-main-title"
               style={{
-                fontSize: "clamp(2.5rem, 5.5vw, 4.2rem)",
+                fontSize: "clamp(1.85rem, 5.2vw, 4.2rem)",
                 fontWeight: 800,
-                lineHeight: 1.1,
-                marginBottom: "24px"
+                lineHeight: 1.15,
+                marginBottom: "20px"
               }}
             >
               See The World In <br />
@@ -107,11 +107,12 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
             </h1>
 
             <p
+              className="hero-description"
               style={{
-                fontSize: "clamp(1.05rem, 1.8vw, 1.25rem)",
+                fontSize: "clamp(0.95rem, 1.6vw, 1.2rem)",
                 maxWidth: "580px",
-                lineHeight: 1.7,
-                marginBottom: "36px",
+                lineHeight: 1.65,
+                marginBottom: "32px",
                 color: "var(--text-secondary)"
               }}
             >
@@ -121,23 +122,15 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
             </p>
 
             {/* CTAs */}
-            <div
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                gap: "16px",
-                alignItems: "center",
-                marginBottom: "44px"
-              }}
-            >
-              <a href="#contact" className="btn-primary">
+            <div className="hero-cta-group" style={{ marginBottom: "36px" }}>
+              <a href="#contact" className="btn-primary hero-btn">
                 <MapPin size={18} />
                 <span>Visit Our Shop</span>
               </a>
 
               <button
                 onClick={onOpenTryOn}
-                className="btn-secondary"
+                className="btn-secondary hero-btn"
                 id="hero-tryon-btn"
               >
                 <Glasses size={18} />
@@ -146,7 +139,7 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
 
               <button
                 onClick={onOpenAppointment}
-                className="btn-secondary"
+                className="btn-secondary hero-btn hero-btn-appointment"
                 style={{
                   borderColor: "rgba(16, 185, 129, 0.4)",
                   color: "#10b981"
@@ -158,39 +151,29 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
             </div>
 
             {/* Trust Highlights */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))",
-                gap: "16px",
-                maxWidth: "600px",
-                paddingTop: "24px",
-                borderTop: "1px solid var(--border-glass)"
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <CheckCircle2 size={20} color="var(--accent-emerald)" />
-                <span style={{ fontSize: "0.88rem", fontWeight: 600 }}>Free Eye Testing</span>
+            <div className="hero-trust-grid">
+              <div className="hero-trust-item">
+                <CheckCircle2 size={18} color="var(--accent-emerald)" style={{ flexShrink: 0 }} />
+                <span>Free Eye Testing</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <ShieldCheck size={20} color="var(--accent-cyan)" />
-                <span style={{ fontSize: "0.88rem", fontWeight: 600 }}>100% UV400 Protection</span>
+              <div className="hero-trust-item">
+                <ShieldCheck size={18} color="var(--accent-cyan)" style={{ flexShrink: 0 }} />
+                <span>100% UV400 Protection</span>
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-                <Eye size={20} color="var(--accent-gold)" />
-                <span style={{ fontSize: "0.88rem", fontWeight: 600 }}>Same-Day Lens Lab</span>
+              <div className="hero-trust-item">
+                <Eye size={18} color="var(--accent-gold)" style={{ flexShrink: 0 }} />
+                <span>Same-Day Lens Lab</span>
               </div>
             </div>
           </div>
 
           {/* Right Column: Eyewear Showcase Card (Zero Prices) */}
-          <div style={{ display: "flex", justifyContent: "center", position: "relative" }}>
+          <div style={{ display: "flex", justifyContent: "center", position: "relative", width: "100%" }}>
             <div
-              className="glass-card animate-float"
+              className="glass-card animate-float hero-showcase-card"
               style={{
                 width: "100%",
                 maxWidth: "520px",
-                padding: "36px",
                 position: "relative",
                 overflow: "hidden",
                 border: "1px solid rgba(255, 255, 255, 0.12)"
@@ -202,14 +185,16 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
-                  marginBottom: "28px"
+                  marginBottom: "20px",
+                  flexWrap: "wrap",
+                  gap: "8px"
                 }}
               >
-                <div className="glass-pill" style={{ fontSize: "0.75rem" }}>
-                  <Sparkles size={13} color="var(--accent-gold)" />
+                <div className="glass-pill" style={{ fontSize: "0.74rem", padding: "4px 12px" }}>
+                  <Sparkles size={12} color="var(--accent-gold)" />
                   <span>Custom Handcrafted</span>
                 </div>
-                <div style={{ fontSize: "0.85rem", color: "var(--text-secondary)", fontWeight: 600 }}>
+                <div style={{ fontSize: "0.82rem", color: "var(--text-secondary)", fontWeight: 600 }}>
                   AeroTitan Aviator Series
                 </div>
               </div>
@@ -373,6 +358,82 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
       </div>
 
       <style>{`
+        .hero-section {
+          padding-top: calc(var(--nav-height) + 40px);
+          padding-bottom: 80px;
+        }
+
+        .hero-cta-group {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 14px;
+          align-items: center;
+        }
+
+        .hero-trust-grid {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 16px 24px;
+          align-items: center;
+          max-width: 620px;
+          padding-top: 22px;
+          border-top: 1px solid var(--border-glass);
+        }
+
+        .hero-trust-item {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          font-size: 0.88rem;
+          font-weight: 600;
+        }
+
+        .hero-showcase-card {
+          padding: 34px;
+        }
+
+        @media (max-width: 768px) {
+          .hero-section {
+            padding-top: calc(var(--nav-height) + 20px) !important;
+            padding-bottom: 48px !important;
+            min-height: auto !important;
+          }
+          .hero-showcase-card {
+            padding: 24px 20px;
+          }
+          .hero-trust-grid {
+            gap: 12px 18px;
+            padding-top: 18px;
+          }
+        }
+
+        @media (max-width: 540px) {
+          .hero-badge-pill {
+            font-size: 0.76rem !important;
+            padding: 5px 12px !important;
+          }
+          .hero-cta-group {
+            flex-direction: column;
+            align-items: stretch;
+            gap: 10px;
+          }
+          .hero-btn {
+            width: 100%;
+            justify-content: center;
+          }
+          .hero-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+            gap: 10px;
+          }
+          .hero-trust-item {
+            font-size: 0.8rem;
+          }
+          .hero-showcase-card {
+            padding: 18px 14px !important;
+          }
+        }
+
         @media (min-width: 992px) {
           .hero-grid {
             grid-template-columns: 1.15fr 0.85fr !important;

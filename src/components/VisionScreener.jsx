@@ -77,15 +77,7 @@ export default function VisionScreener({ onOpenAppointment }) {
         </div>
 
         {/* Tab Selector */}
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "center",
-            gap: "10px",
-            marginBottom: "32px",
-            flexWrap: "wrap"
-          }}
-        >
+        <div className="screener-tabs-container">
           {[
             { id: "acuity", label: "1. Visual Acuity (E-Chart)" },
             { id: "astigmatism", label: "2. Astigmatism Dial" },
@@ -97,18 +89,12 @@ export default function VisionScreener({ onOpenAppointment }) {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
+                className="screener-tab-btn"
                 style={{
-                  padding: "10px 20px",
-                  borderRadius: "var(--radius-full)",
-                  fontSize: "0.85rem",
-                  fontWeight: 700,
                   background: isActive ? "var(--accent-cyan)" : "var(--bg-button-inactive)",
                   color: isActive ? "#000000" : "var(--text-secondary)",
                   border: isActive ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
-                  boxShadow: isActive ? "0 4px 14px rgba(6, 182, 212, 0.3)" : "0 2px 5px rgba(0,0,0,0.03)",
-                  transition: "all 0.2s ease",
-                  whiteSpace: "nowrap",
-                  flexShrink: 0
+                  boxShadow: isActive ? "0 4px 14px rgba(6, 182, 212, 0.3)" : "0 2px 5px rgba(0,0,0,0.03)"
                 }}
               >
                 {tab.label}
@@ -119,11 +105,10 @@ export default function VisionScreener({ onOpenAppointment }) {
 
         {/* Screening Card Container */}
         <div
-          className="glass-card"
+          className="glass-card screener-card"
           style={{
             maxWidth: "780px",
             margin: "0 auto",
-            padding: "36px",
             minHeight: "420px",
             display: "flex",
             flexDirection: "column",
@@ -561,6 +546,59 @@ export default function VisionScreener({ onOpenAppointment }) {
           </div>
         </div>
       </div>
+
+      <style>{`
+        .screener-tabs-container {
+          display: flex;
+          justify-content: center;
+          gap: 10px;
+          margin-bottom: 32px;
+          flex-wrap: wrap;
+        }
+
+        .screener-tab-btn {
+          padding: 10px 18px;
+          border-radius: var(--radius-full);
+          font-size: 0.85rem;
+          font-weight: 700;
+          transition: all 0.2s ease;
+          white-space: nowrap;
+        }
+
+        .screener-card {
+          padding: 36px;
+        }
+
+        @media (max-width: 768px) {
+          .screener-card {
+            padding: 26px 20px !important;
+          }
+        }
+
+        @media (max-width: 640px) {
+          .screener-tabs-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 24px;
+          }
+          .screener-tab-btn {
+            padding: 8px 10px;
+            font-size: 0.78rem;
+            white-space: normal;
+            text-align: center;
+          }
+          .screener-card {
+            padding: 20px 14px !important;
+          }
+        }
+
+        @media (max-width: 380px) {
+          .screener-tabs-container {
+            grid-template-columns: 1fr;
+          }
+        }
+      `}</style>
     </section>
   );
 }

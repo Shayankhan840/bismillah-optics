@@ -77,7 +77,9 @@
 }
 
 /* Base Reset */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
@@ -97,30 +99,48 @@ body {
   min-height: 100vh;
   line-height: 1.6;
   overflow-x: hidden;
+  word-break: break-word;
+  overflow-wrap: break-word;
   transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
 }
 
 /* Custom Sleek Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
 }
+
 ::-webkit-scrollbar-track {
   background: var(--bg-main);
 }
+
 ::-webkit-scrollbar-thumb {
   background: #cbd5e1;
   border-radius: 9999px;
   border: 2px solid var(--bg-main);
 }
+
 [data-theme="dark"] ::-webkit-scrollbar-thumb {
   background: #1e293b;
 }
+
 ::-webkit-scrollbar-thumb:hover {
   background: var(--accent-cyan);
 }
 
 /* Typography */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-heading);
   font-weight: 700;
   line-height: 1.2;
@@ -145,7 +165,9 @@ button {
   background: transparent;
 }
 
-input, textarea, select {
+input,
+textarea,
+select {
   font-family: var(--font-body);
   outline: none;
 }
@@ -166,8 +188,8 @@ input, textarea, select {
   border-radius: var(--radius-md);
   box-shadow: var(--shadow-card);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
-              border-color 0.35s ease,
-              box-shadow 0.35s ease;
+    border-color 0.35s ease,
+    box-shadow 0.35s ease;
 }
 
 .glass-card:hover {
@@ -179,16 +201,16 @@ input, textarea, select {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 16px;
+  padding: 6px 14px;
   background: var(--bg-button-inactive);
   backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-full);
   font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-primary);
-  white-space: nowrap;
-  flex-shrink: 0;
+  max-width: 100%;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
@@ -444,12 +466,133 @@ input, textarea, select {
   max-width: 680px;
 }
 
-/* Responsive adjustments */
+/* ==========================================================================
+   Responsive Breakpoints & Layout Perfection
+   - Extra Small / Mobile: < 480px
+   - Small / Large Mobile & Phablet: 480px - 767px
+   - Medium / Tablet: 768px - 1023px
+   - Large / Desktop: >= 1024px
+   ========================================================================== */
+
+/* Tablet & Smaller (<= 1023px) */
+@media (max-width: 1023px) {
+  :root {
+    --nav-height: 72px;
+  }
+
+  .section-wrapper {
+    padding: 72px 0;
+  }
+}
+
+/* Tablet Portrait & Mobile (<= 768px) */
 @media (max-width: 768px) {
   .section-wrapper {
-    padding: 64px 0;
+    padding: 56px 0;
   }
+
   .container {
-    padding: 0 16px;
+    padding: 0 18px;
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 5.5vw, 2.4rem);
+  }
+
+  .section-subtitle {
+    font-size: 1rem;
+  }
+
+  .section-heading-group {
+    margin-bottom: 40px;
+  }
+
+  .btn-primary,
+  .btn-secondary,
+  .btn-whatsapp {
+    white-space: normal;
+    text-align: center;
+  }
+}
+
+/* Mobile Devices (<= 480px) */
+@media (max-width: 480px) {
+  :root {
+    --nav-height: 68px;
+  }
+
+  .container {
+    padding: 0 14px;
+  }
+
+  .section-wrapper {
+    padding: 44px 0;
+  }
+
+  .section-badge {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(1.6rem, 7vw, 2.1rem);
+    margin-bottom: 12px;
+  }
+
+  .section-subtitle {
+    font-size: 0.92rem;
+    line-height: 1.55;
+  }
+
+  .section-heading-group {
+    margin-bottom: 32px;
+  }
+
+  .glass-card {
+    padding: 20px 16px !important;
+    border-radius: var(--radius-sm);
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+  }
+
+  .modal-content {
+    border-radius: var(--radius-md);
+    padding: 20px 16px !important;
+    max-height: 94vh;
+  }
+
+  .btn-primary {
+    padding: 11px 20px;
+    font-size: 0.88rem;
+  }
+
+  .btn-secondary {
+    padding: 10px 18px;
+    font-size: 0.88rem;
+  }
+
+  .btn-whatsapp {
+    padding: 10px 18px;
+    font-size: 0.85rem;
+  }
+
+  .glass-input {
+    padding: 11px 14px;
+    font-size: 0.9rem;
+  }
+}
+
+/* Very Small Mobile (< 360px) */
+@media (max-width: 359px) {
+  .container {
+    padding: 0 10px;
+  }
+
+  .glass-pill {
+    font-size: 0.76rem;
+    padding: 4px 10px;
   }
 }

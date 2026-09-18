@@ -90,31 +90,15 @@ export default function App() {
       <Footer storeInfo={storeInfo} />
 
       {/* Floating Action Button: Quick WhatsApp Chat */}
-      <div
-        style={{
-          position: "fixed",
-          bottom: "28px",
-          right: "24px",
-          zIndex: 90,
-          display: "flex",
-          flexDirection: "column",
-          gap: "12px",
-          alignItems: "flex-end"
-        }}
-      >
+      <div className="floating-whatsapp-container">
         <a
           href={`https://wa.me/${storeInfo.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent("Assalam o Alaikum! I am visiting Bismillah Optics online and would like to inquire about store timings, frames, and eye examinations.")}`}
           target="_blank"
           rel="noreferrer"
-          className="btn-whatsapp"
-          style={{
-            padding: "12px 20px",
-            boxShadow: "0 10px 30px rgba(16, 185, 129, 0.5)",
-            fontSize: "0.9rem"
-          }}
+          className="btn-whatsapp floating-whatsapp-btn"
           title="Direct WhatsApp Support"
         >
-          <MessageCircle size={20} />
+          <MessageCircle size={22} />
           <span>Chat on WhatsApp</span>
         </a>
       </div>
@@ -154,6 +138,8 @@ export default function App() {
             gap: "10px",
             fontSize: "0.9rem",
             fontWeight: 600,
+            maxWidth: "92vw",
+            textAlign: "center",
             animation: "slideUpFade 0.3s ease"
           }}
         >
@@ -161,6 +147,52 @@ export default function App() {
           <span>{toastMessage}</span>
         </div>
       )}
+
+      <style>{`
+        .floating-whatsapp-container {
+          position: fixed;
+          bottom: 28px;
+          right: 24px;
+          z-index: 90;
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-end;
+        }
+
+        .floating-whatsapp-btn {
+          padding: 12px 20px;
+          box-shadow: 0 10px 30px rgba(16, 185, 129, 0.5);
+          font-size: 0.9rem;
+        }
+
+        @media (max-width: 640px) {
+          .floating-whatsapp-container {
+            bottom: 20px;
+            right: 16px;
+          }
+          .floating-whatsapp-btn {
+            padding: 10px 14px;
+            font-size: 0.82rem;
+            box-shadow: 0 8px 24px rgba(16, 185, 129, 0.55);
+          }
+        }
+
+        @media (max-width: 440px) {
+          .floating-whatsapp-btn span {
+            display: none;
+          }
+          .floating-whatsapp-btn {
+            width: 50px;
+            height: 50px;
+            padding: 0 !important;
+            border-radius: 50% !important;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.65);
+          }
+        }
+      `}</style>
     </div>
   );
 }

@@ -69,11 +69,12 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
 
         {/* 3 Core Contact Cards: Address, Phone, Gmail */}
         <div
+          className="contact-cards-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))",
-            gap: "24px",
-            marginBottom: "48px"
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))",
+            gap: "20px",
+            marginBottom: "44px"
           }}
         >
           {/* 1. ADDRESS CARD */}
@@ -316,16 +317,16 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
 
             <div style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
               <div style={{ display: "flex", justifyContent: "space-between", paddingBottom: "10px", borderBottom: "1px solid var(--border-glass)" }}>
-                <span style={{ fontWeight: 600 }}>Monday – Thursday:</span>
+                <span style={{ fontWeight: 600 }}>Monday – Saturday:</span>
                 <span style={{ color: "var(--text-secondary)" }}>{storeInfo?.hours?.weekdays || "10:00 AM - 10:00 PM"}</span>
               </div>
               <div style={{ display: "flex", justifyContent: "space-between", paddingBottom: "10px", borderBottom: "1px solid var(--border-glass)" }}>
                 <span style={{ fontWeight: 600 }}>Friday:</span>
                 <span style={{ color: "var(--text-secondary)" }}>{storeInfo?.hours?.friday || "02:30 PM - 10:00 PM"}</span>
               </div>
-              <div style={{ display: "flex", justifyContent: "space-between", paddingBottom: "10px", borderBottom: "1px solid var(--border-glass)" }}>
-                <span style={{ fontWeight: 600 }}>Saturday – Sunday:</span>
-                <span style={{ color: "var(--text-secondary)" }}>{storeInfo?.hours?.sunday || "03:00 PM - 09:30 PM"}</span>
+              <div style={{ display: "flex", justifyContent: "space-between" }}>
+                <span style={{ fontWeight: 600 }}>Doctor Visiting:</span>
+                <span style={{ color: "var(--text-secondary)" }}>{storeInfo?.hours?.DoctorVisit}</span>
               </div>
             </div>
 
@@ -344,7 +345,7 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
               </div>
 
               {/* Edit Store Info Trigger for the shop owner */}
-              <button
+              {/* <button
                 onClick={onOpenEditStoreInfo}
                 style={{
                   display: "inline-flex",
@@ -362,7 +363,7 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
               >
                 <Settings size={13} />
                 <span>Edit Store Details</span>
-              </button>
+              </button> */}
             </div>
           </div>
 
@@ -398,7 +399,7 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
                 onChange={(e) => setInquiryMsg(e.target.value)}
                 className="glass-input"
               />
-              <button type="submit" className="btn-primary" style={{ alignSelf: "flex-start", padding: "12px 24px" }}>
+              <button type="submit" className="btn-primary contact-submit-btn" style={{ alignSelf: "flex-start", padding: "12px 24px" }}>
                 <Send size={16} />
                 <span>Send Message to Gmail</span>
               </button>
@@ -413,6 +414,14 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
       </div>
 
       <style>{`
+        @media (max-width: 540px) {
+          .contact-submit-btn {
+            width: 100%;
+            align-self: stretch !important;
+            justify-content: center;
+          }
+        }
+
         @media (min-width: 992px) {
           .hours-contact-grid {
             grid-template-columns: 1fr 1fr !important;

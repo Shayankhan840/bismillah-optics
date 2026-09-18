@@ -51,7 +51,7 @@ export default function EditStoreInfoModal({ isOpen, onClose, currentInfo, onSav
       <div
         className="modal-content glass-card"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: "560px", padding: "32px" }}
+        style={{ maxWidth: "560px" }}
       >
         {/* Header */}
         <div

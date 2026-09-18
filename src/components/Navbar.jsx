@@ -82,22 +82,21 @@ export default function Navbar({
             gap: "16px"
           }}
         >
-          {/* Logo & Brand Identity (No Wrap, Fixed Shrink) */}
+          {/* Logo & Brand Identity */}
           <a
             href="#"
             style={{
               display: "flex",
               alignItems: "center",
-              gap: "12px",
+              gap: "10px",
               textDecoration: "none",
               flexShrink: 0,
-              whiteSpace: "nowrap"
+              minWidth: 0
             }}
           >
             <div
+              className="brand-logo-icon"
               style={{
-                width: "44px",
-                height: "44px",
                 borderRadius: "12px",
                 background: "linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(245, 158, 11, 0.2))",
                 border: "1px solid rgba(56, 189, 248, 0.3)",
@@ -109,18 +108,18 @@ export default function Navbar({
                 flexShrink: 0
               }}
             >
-              <Glasses size={24} strokeWidth={2.2} />
+              <Glasses className="brand-logo-svg" strokeWidth={2.2} />
             </div>
             <div>
               <div
+                className="brand-title"
                 style={{
                   fontFamily: "var(--font-heading)",
-                  fontSize: "1.25rem",
                   fontWeight: 800,
                   letterSpacing: "-0.01em",
                   display: "flex",
                   alignItems: "center",
-                  gap: "6px",
+                  gap: "5px",
                   lineHeight: 1.1
                 }}
               >
@@ -128,13 +127,13 @@ export default function Navbar({
                 <span className="text-gradient-gold">OPTICS</span>
               </div>
               <div
+                className="brand-subtitle"
                 style={{
-                  fontSize: "0.68rem",
                   color: "var(--text-secondary)",
-                  letterSpacing: "0.14em",
+                  letterSpacing: "0.12em",
                   textTransform: "uppercase",
                   fontWeight: 600,
-                  marginTop: "3px"
+                  marginTop: "2px"
                 }}
               >
                 Vision Care & Optical Studio
@@ -360,7 +359,56 @@ export default function Navbar({
           background: rgba(6, 182, 212, 0.08);
         }
 
+        .brand-logo-icon {
+          width: 44px;
+          height: 44px;
+        }
+        .brand-logo-svg {
+          width: 24px;
+          height: 24px;
+        }
+        .brand-title {
+          font-size: 1.25rem;
+        }
+        .brand-subtitle {
+          font-size: 0.68rem;
+        }
+
         /* Clean responsive breakpoints preventing squishing */
+        @media (max-width: 768px) {
+          .brand-logo-icon {
+            width: 38px;
+            height: 38px;
+          }
+          .brand-logo-svg {
+            width: 20px;
+            height: 20px;
+          }
+          .brand-title {
+            font-size: 1.1rem;
+          }
+          .brand-subtitle {
+            font-size: 0.62rem;
+            letter-spacing: 0.08em;
+          }
+        }
+
+        @media (max-width: 420px) {
+          .brand-title {
+            font-size: 0.98rem;
+          }
+          .brand-subtitle {
+            font-size: 0.56rem;
+            letter-spacing: 0.04em;
+          }
+        }
+
+        @media (max-width: 340px) {
+          .brand-subtitle {
+            display: none;
+          }
+        }
+
         @media (min-width: 1024px) {
           .desktop-nav {
             display: flex !important;

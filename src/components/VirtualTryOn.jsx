@@ -180,11 +180,11 @@ export default function VirtualTryOn({ storeInfo }) {
 
             {/* Simulated Face & Eyewear Canvas Stage */}
             <div
+              className="tryon-stage-box"
               style={{
                 position: "relative",
                 width: "100%",
                 maxWidth: "460px",
-                height: "380px",
                 borderRadius: "var(--radius-lg)",
                 background: "linear-gradient(180deg, #0d1424 0%, #080c16 100%)",
                 border: "1px solid var(--border-glass)",
@@ -212,9 +212,8 @@ export default function VirtualTryOn({ storeInfo }) {
               {/* Face Anatomical Silhouette SVG */}
               <svg
                 viewBox="0 0 300 360"
+                className="tryon-face-svg"
                 style={{
-                  width: "280px",
-                  height: "340px",
                   filter: "drop-shadow(0 10px 20px rgba(0,0,0,0.4))",
                   opacity: 0.85
                 }}
@@ -394,15 +393,13 @@ export default function VirtualTryOn({ storeInfo }) {
               </div>
             </div>
 
-            {/* Micro-Adjustment Sliders */}
+            {/* Proportional Fine-Tuning Sliders */}
             <div
+              className="tryon-sliders-grid"
               style={{
                 width: "100%",
                 maxWidth: "460px",
-                marginTop: "24px",
-                display: "grid",
-                gridTemplateColumns: "1fr 1fr",
-                gap: "16px"
+                marginTop: "24px"
               }}
             >
               <div>
@@ -557,7 +554,7 @@ export default function VirtualTryOn({ storeInfo }) {
                 <div style={{ fontSize: "0.92rem", fontWeight: 700, marginBottom: "10px" }}>
                   Frame Material Color:
                 </div>
-                <div style={{ display: "flex", gap: "12px", alignItems: "center" }}>
+                <div style={{ display: "flex", gap: "10px", alignItems: "center", flexWrap: "wrap" }}>
                   {frameColors.map((color) => (
                     <button
                       key={color.id}
@@ -623,6 +620,43 @@ export default function VirtualTryOn({ storeInfo }) {
       </div>
 
       <style>{`
+        .tryon-stage-box {
+          height: 380px;
+        }
+        .tryon-face-svg {
+          width: 280px;
+          height: 340px;
+        }
+        .tryon-sliders-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 16px;
+        }
+
+        @media (max-width: 768px) {
+          .tryon-stage-box {
+            height: 320px;
+          }
+          .tryon-face-svg {
+            width: 250px;
+            height: 300px;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .tryon-stage-box {
+            height: 270px;
+          }
+          .tryon-face-svg {
+            width: 220px;
+            height: 260px;
+          }
+          .tryon-sliders-grid {
+            grid-template-columns: 1fr;
+            gap: 12px;
+          }
+        }
+
         @media (min-width: 992px) {
           .tryon-layout {
             grid-template-columns: 1.15fr 0.85fr !important;

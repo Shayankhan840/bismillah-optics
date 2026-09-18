@@ -77,9 +77,9 @@ export default function AppointmentModal({ isOpen, onClose, storeInfo }) {
   return (
     <div className="modal-backdrop" onClick={onClose}>
       <div
-        className="modal-content glass-card"
+        className="modal-content glass-card appointment-modal"
         onClick={(e) => e.stopPropagation()}
-        style={{ maxWidth: "560px", padding: "32px" }}
+        style={{ maxWidth: "560px" }}
       >
         {/* Header */}
         <div
@@ -182,7 +182,7 @@ export default function AppointmentModal({ isOpen, onClose, storeInfo }) {
             </div>
 
             {/* Date & Time Slot Grid */}
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px" }}>
+            <div className="appointment-datetime-grid">
               <div>
                 <label style={{ display: "block", fontSize: "0.82rem", fontWeight: 600, marginBottom: "6px" }}>
                   Preferred Date
@@ -272,6 +272,21 @@ export default function AppointmentModal({ isOpen, onClose, storeInfo }) {
           </div>
         )}
       </div>
+
+      <style>{`
+        .appointment-datetime-grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px;
+        }
+
+        @media (max-width: 440px) {
+          .appointment-datetime-grid {
+            grid-template-columns: 1fr;
+            gap: 10px;
+          }
+        }
+      `}</style>
     </div>
   );
 }

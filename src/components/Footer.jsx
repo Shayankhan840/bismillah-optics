@@ -28,13 +28,14 @@ export default function Footer({ storeInfo }) {
       <div className="container">
         {/* Top Trust Banner */}
         <div
+          className="footer-trust-banner"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-            gap: "24px",
-            paddingBottom: "48px",
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+            gap: "20px",
+            paddingBottom: "40px",
             borderBottom: "1px solid var(--border-glass)",
-            marginBottom: "48px"
+            marginBottom: "40px"
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: "14px" }}>
@@ -103,11 +104,12 @@ export default function Footer({ storeInfo }) {
 
         {/* Footer Columns */}
         <div
+          className="footer-columns-grid"
           style={{
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
-            gap: "40px",
-            marginBottom: "48px"
+            gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))",
+            gap: "32px",
+            marginBottom: "44px"
           }}
         >
           {/* Brand Col */}
