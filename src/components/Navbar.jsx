@@ -1,0 +1,356 @@
+import { useState, useEffect } from "react";
+import {
+  Glasses,
+  Sun,
+  Moon,
+  Phone,
+  Clock,
+  Menu,
+  X,
+  Calendar,
+  Sparkles,
+  MapPin,
+  MessageCircle
+} from "lucide-react";
+
+export default function Navbar({
+  onOpenAppointment,
+  theme,
+  onToggleTheme,
+  storeInfo
+}) {
+  const [scrolled, setScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [isOpenNow, setIsOpenNow] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 30);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  useEffect(() => {
+    const currentHour = new Date().getHours();
+    const openH = storeInfo?.hours?.openHour || 10;
+    const closeH = storeInfo?.hours?.closeHour || 22;
+    setIsOpenNow(currentHour >= openH && currentHour < closeH);
+  }, [storeInfo]);
+
+  const navLinks = [
+    { label: "Virtual Try-On", href: "#try-on" },
+    { label: "Lens Lab", href: "#lens-lab" },
+    { label: "Vision Test", href: "#vision-screener" },
+    { label: "Contact & Location", href: "#contact" }
+  ];
+
+  const scrollToSection = (e, href) => {
+    e.preventDefault();
+    setMobileMenuOpen(false);
+    const elem = document.querySelector(href);
+    if (elem) {
+      elem.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  };
+
+  return (
+    <>
+      <header
+        style={{
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          height: "var(--nav-height)",
+          zIndex: 100,
+          transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
+          background: scrolled ? "var(--bg-glass)" : "rgba(7, 10, 18, 0.4)",
+          backdropFilter: "blur(20px)",
+          WebkitBackdropFilter: "blur(20px)",
+          borderBottom: scrolled ? "1px solid var(--border-glass)" : "1px solid transparent",
+          boxShadow: scrolled ? "var(--shadow-card)" : "none"
+        }}
+      >
+        <div
+          className="container"
+          style={{
+            height: "100%",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            gap: "20px"
+          }}
+        >
+          {/* Logo & Identity */}
+          <a
+            href="#"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "12px",
+              textDecoration: "none"
+            }}
+          >
+            <div
+              style={{
+                width: "44px",
+                height: "44px",
+                borderRadius: "12px",
+                background: "linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(245, 158, 11, 0.2))",
+                border: "1px solid rgba(56, 189, 248, 0.3)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                color: "var(--accent-gold)",
+                boxShadow: "0 0 15px rgba(245, 158, 11, 0.2)"
+              }}
+            >
+              <Glasses size={26} strokeWidth={2.2} />
+            </div>
+            <div>
+              <div
+                style={{
+                  fontFamily: "var(--font-heading)",
+                  fontSize: "1.35rem",
+                  fontWeight: 800,
+                  letterSpacing: "-0.01em",
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "6px"
+                }}
+              >
+                <span>BISMILLAH</span>
+                <span className="text-gradient-gold">OPTICS</span>
+              </div>
+              <div
+                style={{
+                  fontSize: "0.68rem",
+                  color: "var(--text-secondary)",
+                  letterSpacing: "0.15em",
+                  textTransform: "uppercase",
+                  fontWeight: 600
+                }}
+              >
+                Vision Care & Optical Studio
+              </div>
+            </div>
+          </a>
+
+          {/* Desktop Navigation Links */}
+          <nav
+            style={{
+              display: "none",
+              alignItems: "center",
+              gap: "28px"
+            }}
+            className="desktop-nav"
+          >
+            {navLinks.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                onClick={(e) => scrollToSection(e, link.href)}
+                style={{
+                  fontSize: "0.92rem",
+                  fontWeight: 600,
+                  color: "var(--text-primary)",
+                  position: "relative",
+                  transition: "color 0.2s ease"
+                }}
+                className="nav-link"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          {/* Right Action Buttons */}
+          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+            {/* Live Store Status Badge */}
+            <div
+              style={{
+                display: "none",
+                alignItems: "center",
+                gap: "8px",
+                padding: "6px 12px",
+                borderRadius: "var(--radius-full)",
+                background: isOpenNow ? "rgba(16, 185, 129, 0.12)" : "rgba(239, 68, 68, 0.12)",
+                border: `1px solid ${isOpenNow ? "rgba(16, 185, 129, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
+                fontSize: "0.78rem",
+                fontWeight: 600
+              }}
+              className="store-status-badge"
+            >
+              <span
+                style={{
+                  width: "8px",
+                  height: "8px",
+                  borderRadius: "50%",
+                  background: isOpenNow ? "#10b981" : "#ef4444"
+                }}
+                className={isOpenNow ? "pulse-online" : ""}
+              />
+              <span style={{ color: isOpenNow ? "#10b981" : "#ef4444" }}>
+                {isOpenNow ? "Store Open" : "Store Closed"}
+              </span>
+            </div>
+
+            {/* Quick Call Button */}
+            <a
+              href={`tel:${storeInfo?.phoneRaw || storeInfo?.phone?.replace(/[^0-9+]/g, "")}`}
+              className="btn-secondary"
+              style={{
+                padding: "8px 16px",
+                fontSize: "0.85rem",
+                display: "none"
+              }}
+              className="desktop-call-btn"
+            >
+              <Phone size={14} color="var(--accent-emerald)" />
+              <span>{storeInfo?.phone}</span>
+            </a>
+
+            {/* Book Exam CTA */}
+            <button
+              onClick={onOpenAppointment}
+              className="btn-primary"
+              style={{
+                padding: "9px 18px",
+                fontSize: "0.85rem",
+                display: "none"
+              }}
+              id="book-exam-nav-btn"
+            >
+              <Calendar size={15} />
+              <span>Book Eye Exam</span>
+            </button>
+
+            {/* Theme Toggle */}
+            <button
+              onClick={onToggleTheme}
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "50%",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid var(--border-glass)",
+                color: "var(--text-primary)",
+                transition: "all 0.2s ease"
+              }}
+              aria-label="Toggle dark/light mode"
+              title="Toggle theme"
+            >
+              {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
+            </button>
+
+            {/* Mobile Menu Toggle */}
+            <button
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              style={{
+                width: "40px",
+                height: "40px",
+                borderRadius: "10px",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+                background: "rgba(255, 255, 255, 0.05)",
+                border: "1px solid var(--border-glass)",
+                color: "var(--text-primary)"
+              }}
+              className="mobile-menu-toggle"
+              aria-label="Toggle navigation menu"
+            >
+              {mobileMenuOpen ? <X size={22} /> : <Menu size={22} />}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile Slide-down Menu */}
+      {mobileMenuOpen && (
+        <div
+          style={{
+            position: "fixed",
+            top: "var(--nav-height)",
+            left: 0,
+            right: 0,
+            background: "var(--bg-surface)",
+            borderBottom: "1px solid var(--border-glass)",
+            padding: "24px",
+            zIndex: 99,
+            display: "flex",
+            flexDirection: "column",
+            gap: "16px",
+            boxShadow: "var(--shadow-dropdown)"
+          }}
+          className="animate-slide-up"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={(e) => scrollToSection(e, link.href)}
+              style={{
+                fontSize: "1.05rem",
+                fontWeight: 600,
+                color: "var(--text-primary)",
+                padding: "8px 0",
+                borderBottom: "1px solid var(--border-glass)"
+              }}
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <a
+            href={`tel:${storeInfo?.phoneRaw || storeInfo?.phone?.replace(/[^0-9+]/g, "")}`}
+            className="btn-secondary"
+            style={{ marginTop: "6px", justifyContent: "center" }}
+          >
+            <Phone size={16} color="var(--accent-emerald)" />
+            <span>Call {storeInfo?.phone}</span>
+          </a>
+
+          <button
+            onClick={() => {
+              setMobileMenuOpen(false);
+              onOpenAppointment();
+            }}
+            className="btn-primary"
+            style={{ marginTop: "4px" }}
+          >
+            <Calendar size={18} />
+            <span>Book Free Eye Exam</span>
+          </button>
+        </div>
+      )}
+
+      <style>{`
+        @media (min-width: 900px) {
+          .desktop-nav {
+            display: flex !important;
+          }
+          .mobile-menu-toggle {
+            display: none !important;
+          }
+          #book-exam-nav-btn {
+            display: inline-flex !important;
+          }
+          .store-status-badge {
+            display: inline-flex !important;
+          }
+          .desktop-call-btn {
+            display: inline-flex !important;
+          }
+        }
+        .nav-link:hover {
+          color: var(--accent-cyan-light) !important;
+        }
+      `}</style>
+    </>
+  );
+}
