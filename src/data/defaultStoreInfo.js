@@ -2,18 +2,18 @@ export const defaultStoreInfo = {
   name: "Bismillah Optics",
   tagline: "Precision Vision & Artisanal Eyewear",
   description: "Your premier vision boutique providing state-of-the-art computerized eye examinations, designer frames, luxury sunglasses, and advanced optical lenses tailored for supreme optical clarity.",
-  
+
   // Contact details specifically requested
   address: "Shop #14, Optical Plaza, Main Commercial Market, City Center",
   mapUrl: "https://maps.google.com/?q=Bismillah+Optics",
   directionsHint: "Opposite Grand Mall, Near Central Metro Station",
-  
-  phone: "+92 300 1234567",
-  phoneRaw: "+923001234567",
-  whatsapp: "+923001234567",
-  
-  gmail: "bismillahoptics.pk@gmail.com",
-  
+
+  phone: "+923458967148",
+  phoneRaw: "+923458967148",
+  whatsapp: "+923458967148",
+
+  gmail: "sarib665@gmail.com",
+
   // Working Hours & Schedule
   hours: {
     weekdays: "10:00 AM - 10:00 PM",

@@ -313,13 +313,14 @@ export default function LensLab({ storeInfo }) {
                       style={{
                         padding: "12px",
                         borderRadius: "var(--radius-sm)",
-                        background: isSel ? "rgba(6, 182, 212, 0.15)" : "rgba(255,255,255,0.03)",
-                        border: isSel ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
+                        background: isSel ? "rgba(6, 182, 212, 0.15)" : "var(--bg-button-inactive)",
+                        border: isSel ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
                         textAlign: "left",
-                        transition: "all 0.2s ease"
+                        transition: "all 0.2s ease",
+                        boxShadow: "0 2px 5px rgba(0,0,0,0.03)"
                       }}
                     >
-                      <div style={{ fontWeight: 800, fontSize: "1.05rem", color: isSel ? "var(--accent-cyan-light)" : "var(--text-primary)" }}>
+                      <div style={{ fontWeight: 800, fontSize: "1.05rem", color: isSel ? "var(--accent-cyan)" : "var(--text-primary)" }}>
                         {idx.index}
                       </div>
                       <div style={{ fontSize: "0.75rem", color: "var(--text-secondary)", marginTop: "2px" }}>
@@ -349,13 +350,14 @@ export default function LensLab({ storeInfo }) {
                       style={{
                         padding: "14px 18px",
                         borderRadius: "var(--radius-sm)",
-                        background: isSel ? "rgba(245, 158, 11, 0.12)" : "rgba(255,255,255,0.02)",
-                        border: isSel ? "1px solid var(--accent-gold)" : "1px solid var(--border-glass)",
+                        background: isSel ? "rgba(245, 158, 11, 0.14)" : "var(--bg-button-inactive)",
+                        border: isSel ? "1px solid var(--accent-gold)" : "1px solid var(--border-inactive)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
                         cursor: "pointer",
-                        transition: "all 0.2s ease"
+                        transition: "all 0.2s ease",
+                        boxShadow: "0 2px 5px rgba(0,0,0,0.03)"
                       }}
                     >
                       <div>
@@ -398,7 +400,7 @@ export default function LensLab({ storeInfo }) {
               {/* Simulated Lens Edge Cross Section Drawing */}
               <div
                 style={{
-                  background: "rgba(0,0,0,0.4)",
+                  background: "var(--bg-surface-elevated)",
                   padding: "24px",
                   borderRadius: "var(--radius-md)",
                   border: "1px solid var(--border-glass)",
@@ -485,7 +487,7 @@ export default function LensLab({ storeInfo }) {
               style={{ width: "100%", padding: "14px" }}
             >
               <MessageCircle size={18} />
-              <span>Consult Optician for These Lenses</span>
+              <span>Chat us on WhatsApp</span>
             </button>
           </div>
         </div>

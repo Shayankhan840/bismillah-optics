@@ -53,7 +53,7 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
           height: "35vw",
           maxWidth: "450px",
           maxHeight: "450px",
-          background: "radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(7, 10, 18, 0) 70%)",
+          background: "radial-gradient(circle, rgba(6, 182, 212, 0.12) 0%, transparent 70%)",
           filter: "blur(60px)",
           pointerEvents: "none",
           zIndex: 1
@@ -69,7 +69,7 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
           height: "40vw",
           maxWidth: "500px",
           maxHeight: "500px",
-          background: "radial-gradient(circle, rgba(245, 158, 11, 0.15) 0%, rgba(7, 10, 18, 0) 70%)",
+          background: "radial-gradient(circle, rgba(245, 158, 11, 0.1) 0%, transparent 70%)",
           filter: "blur(70px)",
           pointerEvents: "none",
           zIndex: 1
@@ -296,7 +296,7 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
               {/* Interactive Lens Tint Selector */}
               <div
                 style={{
-                  background: "rgba(0,0,0,0.3)",
+                  background: "var(--bg-surface-elevated)",
                   padding: "16px 20px",
                   borderRadius: "var(--radius-sm)",
                   border: "1px solid var(--border-glass)",
@@ -314,7 +314,7 @@ export default function Hero({ onOpenTryOn, onOpenAppointment, storeInfo }) {
                   <span style={{ fontSize: "0.82rem", fontWeight: 600, color: "var(--text-secondary)" }}>
                     Filter & Coating Preview:
                   </span>
-                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--accent-cyan-light)" }}>
+                  <span style={{ fontSize: "0.82rem", fontWeight: 700, color: "var(--accent-cyan)" }}>
                     {currentLens?.name}
                   </span>
                 </div>

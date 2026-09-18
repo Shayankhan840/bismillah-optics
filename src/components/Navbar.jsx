@@ -65,10 +65,10 @@ export default function Navbar({
           height: "var(--nav-height)",
           zIndex: 100,
           transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
-          background: scrolled ? "var(--bg-glass)" : "rgba(7, 10, 18, 0.65)",
+          background: "var(--bg-glass)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: scrolled ? "1px solid var(--border-glass)" : "1px solid rgba(255, 255, 255, 0.05)",
+          borderBottom: "1px solid var(--border-glass)",
           boxShadow: scrolled ? "var(--shadow-card)" : "none"
         }}
       >

@@ -29,17 +29,17 @@ export default function OpticalCanvas() {
     window.addEventListener("mousemove", handleMouseMove);
 
     // Particles simulating light caustics and lens photons
-    const particleCount = 35;
+    const particleCount = 30;
     const particles = [];
     for (let i = 0; i < particleCount; i++) {
       particles.push({
         x: Math.random() * width,
         y: Math.random() * height,
-        radius: Math.random() * 2.5 + 1,
-        speedX: (Math.random() - 0.5) * 0.5,
-        speedY: (Math.random() - 0.5) * 0.5,
-        alpha: Math.random() * 0.5 + 0.2,
-        hue: Math.random() > 0.6 ? 45 : 190, // Amber or Cyan
+        radius: Math.random() * 2.2 + 1,
+        speedX: (Math.random() - 0.5) * 0.4,
+        speedY: (Math.random() - 0.5) * 0.4,
+        alpha: Math.random() * 0.45 + 0.15,
+        hue: Math.random() > 0.6 ? 42 : 195, // Amber or Cyan
       });
     }
 
@@ -53,6 +53,8 @@ export default function OpticalCanvas() {
 
       ctx.clearRect(0, 0, width, height);
 
+      const isLight = document.documentElement.getAttribute("data-theme") === "light";
+
       // Draw subtle optical caustic glow around mouse
       const gradient = ctx.createRadialGradient(
         mouse.x,
@@ -60,21 +62,28 @@ export default function OpticalCanvas() {
         10,
         mouse.x,
         mouse.y,
-        width > 768 ? 420 : 250
+        width > 768 ? 400 : 220
       );
-      gradient.addColorStop(0, "rgba(6, 182, 212, 0.12)");
-      gradient.addColorStop(0.3, "rgba(245, 158, 11, 0.06)");
-      gradient.addColorStop(0.7, "rgba(147, 51, 234, 0.03)");
-      gradient.addColorStop(1, "rgba(7, 10, 18, 0)");
+
+      if (isLight) {
+        gradient.addColorStop(0, "rgba(6, 182, 212, 0.06)");
+        gradient.addColorStop(0.35, "rgba(245, 158, 11, 0.03)");
+        gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
+      } else {
+        gradient.addColorStop(0, "rgba(6, 182, 212, 0.12)");
+        gradient.addColorStop(0.3, "rgba(245, 158, 11, 0.06)");
+        gradient.addColorStop(0.7, "rgba(147, 51, 234, 0.03)");
+        gradient.addColorStop(1, "rgba(7, 10, 18, 0)");
+      }
 
       ctx.fillStyle = gradient;
       ctx.fillRect(0, 0, width, height);
 
       // Draw floating optical refraction rings
       ctx.save();
-      ctx.strokeStyle = "rgba(56, 189, 248, 0.04)";
+      ctx.strokeStyle = isLight ? "rgba(6, 182, 212, 0.05)" : "rgba(56, 189, 248, 0.04)";
       ctx.lineWidth = 1;
-      const ringCount = 3;
+      const ringCount = 2;
       for (let r = 1; r <= ringCount; r++) {
         const rad = (r * 180 + Math.sin(time + r) * 20) % (Math.max(width, height) * 0.6);
         ctx.beginPath();
@@ -98,15 +107,19 @@ export default function OpticalCanvas() {
         const dy = mouse.y - p.y;
         const dist = Math.sqrt(dx * dx + dy * dy);
         if (dist < 200 && dist > 20) {
-          p.x += (dx / dist) * 0.4;
-          p.y += (dy / dist) * 0.4;
+          p.x += (dx / dist) * 0.3;
+          p.y += (dy / dist) * 0.3;
         }
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
-        ctx.fillStyle = `hsla(${p.hue}, 90%, 65%, ${p.alpha})`;
-        ctx.shadowBlur = 12;
-        ctx.shadowColor = `hsla(${p.hue}, 90%, 65%, 0.8)`;
+        if (isLight) {
+          ctx.fillStyle = `hsla(${p.hue}, 85%, 45%, ${p.alpha * 0.35})`;
+        } else {
+          ctx.fillStyle = `hsla(${p.hue}, 90%, 65%, ${p.alpha})`;
+          ctx.shadowBlur = 10;
+          ctx.shadowColor = `hsla(${p.hue}, 90%, 65%, 0.8)`;
+        }
         ctx.fill();
         ctx.shadowBlur = 0;
       });
@@ -133,8 +146,7 @@ export default function OpticalCanvas() {
         width: "100%",
         height: "100%",
         pointerEvents: "none",
-        zIndex: 0,
-        opacity: 0.85
+        zIndex: 0
       }}
       aria-hidden="true"
     />

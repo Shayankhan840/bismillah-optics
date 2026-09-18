@@ -17,7 +17,7 @@ export default function Footer({ storeInfo }) {
   return (
     <footer
       style={{
-        background: "linear-gradient(180deg, rgba(7, 10, 18, 0.95) 0%, #03050a 100%)",
+        background: "var(--bg-footer)",
         borderTop: "1px solid var(--border-glass)",
         paddingTop: "70px",
         paddingBottom: "36px",

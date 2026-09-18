@@ -168,10 +168,10 @@ export default function VisionScreener({ onOpenAppointment }) {
                           acuityLevels[acuityIndex].direction === "up"
                             ? "rotate(-90deg)"
                             : acuityLevels[acuityIndex].direction === "down"
-                            ? "rotate(90deg)"
-                            : acuityLevels[acuityIndex].direction === "left"
-                            ? "rotate(180deg)"
-                            : "rotate(0deg)",
+                              ? "rotate(90deg)"
+                              : acuityLevels[acuityIndex].direction === "left"
+                                ? "rotate(180deg)"
+                                : "rotate(0deg)",
                         display: "inline-block",
                         lineHeight: 1,
                         userSelect: "none"
@@ -249,10 +249,6 @@ export default function VisionScreener({ onOpenAppointment }) {
                     <button onClick={handleResetAcuity} className="btn-secondary">
                       <RotateCcw size={16} />
                       <span>Retest</span>
-                    </button>
-                    <button onClick={onOpenAppointment} className="btn-primary">
-                      <Calendar size={16} />
-                      <span>Schedule In-Clinic Exam</span>
                     </button>
                   </div>
                 </div>
@@ -561,10 +557,7 @@ export default function VisionScreener({ onOpenAppointment }) {
               <span>Complimentary in-store computerized test available 7 days a week</span>
             </div>
 
-            <button onClick={onOpenAppointment} className="btn-primary" style={{ padding: "10px 20px", fontSize: "0.85rem" }}>
-              <Calendar size={15} />
-              <span>Book In-Store Eye Exam</span>
-            </button>
+
           </div>
         </div>
       </div>

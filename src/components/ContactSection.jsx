@@ -50,7 +50,7 @@ export default function ContactSection({ storeInfo, onOpenEditStoreInfo }) {
   };
 
   return (
-    <section id="contact" className="section-wrapper" style={{ background: "rgba(10, 15, 29, 0.4)" }}>
+    <section id="contact" className="section-wrapper" style={{ background: "var(--bg-section-alt)" }}>
       <div className="container">
         {/* Section Heading */}
         <div className="section-heading-group">
