@@ -333,105 +333,6 @@ export default function LensLab({ storeInfo }) {
                 })}
               </div>
             </div>
-            <div className="glass-card lens-lab-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
-              <div>
-                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "16px" }}>
-                  2. Optical Profile & Thickness Simulation
-                </h3>
-
-                {/* Simulated Lens Edge Cross Section Drawing */}
-                <div
-                  style={{
-                    background: "var(--bg-surface-elevated)",
-                    padding: "24px",
-                    borderRadius: "var(--radius-md)",
-                    border: "1px solid var(--border-glass)",
-                    marginBottom: "24px",
-                    textAlign: "center"
-                  }}
-                >
-                  <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginBottom: "16px" }}>
-                    Estimated Lens Profile ({activeIndexObj.index} High Index)
-                  </div>
-
-                  <div
-                    style={{
-                      height: "90px",
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center"
-                    }}
-                  >
-                    <svg viewBox="0 0 280 80" style={{ width: "240px", height: "70px" }}>
-                      <defs>
-                        <linearGradient id="lensGlassGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
-                          <stop offset="0%" stopColor="rgba(56, 189, 248, 0.6)" />
-                          <stop offset="50%" stopColor="rgba(56, 189, 248, 0.15)" />
-                          <stop offset="100%" stopColor="rgba(56, 189, 248, 0.6)" />
-                        </linearGradient>
-                      </defs>
-
-                      <path
-                        d={`M 20 ${40 - finalEdgeThickness * 3} Q 140 ${40 - 4} 260 ${40 - finalEdgeThickness * 3} L 260 ${40 + finalEdgeThickness * 3} Q 140 ${40 + 4} 20 ${40 + finalEdgeThickness * 3} Z`}
-                        fill="url(#lensGlassGrad2)"
-                        stroke="var(--accent-cyan)"
-                        strokeWidth="2"
-                      />
-                      <line x1="10" y1={40 - finalEdgeThickness * 3} x2="10" y2={40 + finalEdgeThickness * 3} stroke="#f59e0b" strokeWidth="1.5" />
-                    </svg>
-                  </div>
-
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-around",
-                      fontSize: "0.82rem",
-                      paddingTop: "12px",
-                      borderTop: "1px solid var(--border-glass)"
-                    }}
-                  >
-                    <div>
-                      <span style={{ color: "var(--text-muted)" }}>Edge Thickness: </span>
-                      <strong style={{ color: "var(--accent-cyan-light)" }}>{finalEdgeThickness} mm</strong>
-                    </div>
-                    <div>
-                      <span style={{ color: "var(--text-muted)" }}>Weight Reduction: </span>
-                      <strong style={{ color: "var(--accent-emerald)" }}>{100 - activeIndexObj.thicknessPct}% lighter</strong>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Benefits & Protection Breakdown (Zero Prices) */}
-                <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "24px" }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Selected Technology:</span>
-                    <strong style={{ color: "var(--text-primary)" }}>{activeCoating.name}</strong>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Blue Light Block:</span>
-                    <strong style={{ color: "var(--accent-cyan-light)" }}>{activeCoating.blueBlock}% Shield</strong>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>UV Filtration:</span>
-                    <strong style={{ color: "var(--accent-emerald)" }}>{activeCoating.uvProtection}</strong>
-                  </div>
-                  <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
-                    <span style={{ color: "var(--text-secondary)" }}>Recommended Use:</span>
-                    <span style={{ color: "var(--accent-gold-light)", fontWeight: 600 }}>{activeCoating.idealFor}</span>
-                  </div>
-                </div>
-              </div>
-
-              {/* Inquire on WhatsApp Button */}
-              <button
-                onClick={handleWhatsAppLensInquiry}
-                className="btn-whatsapp"
-                style={{ width: "100%", padding: "12px" }}
-              >
-                <MessageCircle size={18} />
-                <span>Chat us on WhatsApp</span>
-              </button>
-            </div>
 
             {/* Specialized Coating Selection */}
             <div>
@@ -468,6 +369,105 @@ export default function LensLab({ storeInfo }) {
           </div>
 
           {/* Right: Simulated Physical Cross-Section & Benefits Overview */}
+          <div className="glass-card lens-lab-card" style={{ display: "flex", flexDirection: "column", justifyContent: "space-between" }}>
+            <div>
+              <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "16px" }}>
+                2. Optical Profile & Thickness Simulation
+              </h3>
+
+              {/* Simulated Lens Edge Cross Section Drawing */}
+              <div
+                style={{
+                  background: "var(--bg-surface-elevated)",
+                  padding: "24px",
+                  borderRadius: "var(--radius-md)",
+                  border: "1px solid var(--border-glass)",
+                  marginBottom: "24px",
+                  textAlign: "center"
+                }}
+              >
+                <div style={{ fontSize: "0.8rem", color: "var(--text-secondary)", marginBottom: "16px" }}>
+                  Estimated Lens Profile ({activeIndexObj.index} High Index)
+                </div>
+
+                <div
+                  style={{
+                    height: "90px",
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "center"
+                  }}
+                >
+                  <svg viewBox="0 0 280 80" style={{ width: "240px", height: "70px", maxWidth: "100%" }}>
+                    <defs>
+                      <linearGradient id="lensGlassGrad2" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" stopColor="rgba(56, 189, 248, 0.6)" />
+                        <stop offset="50%" stopColor="rgba(56, 189, 248, 0.15)" />
+                        <stop offset="100%" stopColor="rgba(56, 189, 248, 0.6)" />
+                      </linearGradient>
+                    </defs>
+
+                    <path
+                      d={`M 20 ${40 - finalEdgeThickness * 3} Q 140 ${40 - 4} 260 ${40 - finalEdgeThickness * 3} L 260 ${40 + finalEdgeThickness * 3} Q 140 ${40 + 4} 20 ${40 + finalEdgeThickness * 3} Z`}
+                      fill="url(#lensGlassGrad2)"
+                      stroke="var(--accent-cyan)"
+                      strokeWidth="2"
+                    />
+                    <line x1="10" y1={40 - finalEdgeThickness * 3} x2="10" y2={40 + finalEdgeThickness * 3} stroke="#f59e0b" strokeWidth="1.5" />
+                  </svg>
+                </div>
+
+                <div
+                  style={{
+                    display: "flex",
+                    justifyContent: "space-around",
+                    fontSize: "0.82rem",
+                    paddingTop: "12px",
+                    borderTop: "1px solid var(--border-glass)"
+                  }}
+                >
+                  <div>
+                    <span style={{ color: "var(--text-muted)" }}>Edge Thickness: </span>
+                    <strong style={{ color: "var(--accent-cyan-light)" }}>{finalEdgeThickness} mm</strong>
+                  </div>
+                  <div>
+                    <span style={{ color: "var(--text-muted)" }}>Weight Reduction: </span>
+                    <strong style={{ color: "var(--accent-emerald)" }}>{100 - activeIndexObj.thicknessPct}% lighter</strong>
+                  </div>
+                </div>
+              </div>
+
+              {/* Benefits & Protection Breakdown (Zero Prices) */}
+              <div style={{ display: "flex", flexDirection: "column", gap: "12px", marginBottom: "24px" }}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
+                  <span style={{ color: "var(--text-secondary)" }}>Selected Technology:</span>
+                  <strong style={{ color: "var(--text-primary)" }}>{activeCoating.name}</strong>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
+                  <span style={{ color: "var(--text-secondary)" }}>Blue Light Block:</span>
+                  <strong style={{ color: "var(--accent-cyan-light)" }}>{activeCoating.blueBlock}% Shield</strong>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
+                  <span style={{ color: "var(--text-secondary)" }}>UV Filtration:</span>
+                  <strong style={{ color: "var(--accent-emerald)" }}>{activeCoating.uvProtection}</strong>
+                </div>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.88rem", paddingBottom: "8px", borderBottom: "1px solid var(--border-glass)" }}>
+                  <span style={{ color: "var(--text-secondary)" }}>Recommended Use:</span>
+                  <span style={{ color: "var(--accent-gold-light)", fontWeight: 600 }}>{activeCoating.idealFor}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Inquire on WhatsApp Button */}
+            <button
+              onClick={handleWhatsAppLensInquiry}
+              className="btn-whatsapp"
+              style={{ width: "100%", padding: "12px" }}
+            >
+              <MessageCircle size={18} />
+              <span>Chat us on WhatsApp</span>
+            </button>
+          </div>
 
         </div>
       </div>
@@ -505,6 +505,6 @@ export default function LensLab({ storeInfo }) {
           }
         }
       `}</style>
-    </section>
+    </section >
   );
 }

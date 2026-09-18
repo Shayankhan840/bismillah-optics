@@ -5,7 +5,7 @@ import Hero from "./components/Hero";
 import VirtualTryOn from "./components/VirtualTryOn";
 import LensLab from "./components/LensLab";
 import VisionScreener from "./components/VisionScreener";
-import AppointmentModal from "./components/AppointmentModal";
+// import AppointmentModal from "./components/AppointmentModal";
 import ContactSection from "./components/ContactSection";
 import EditStoreInfoModal from "./components/EditStoreInfoModal";
 import Footer from "./components/Footer";
@@ -104,11 +104,11 @@ export default function App() {
       </div>
 
       {/* Modals */}
-      <AppointmentModal
+      {/* <AppointmentModal
         isOpen={isAppointmentOpen}
         onClose={() => setIsAppointmentOpen(false)}
         storeInfo={storeInfo}
-      />
+      /> */}
 
       <EditStoreInfoModal
         isOpen={isEditStoreInfoOpen}
