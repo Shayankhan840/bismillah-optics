@@ -10,7 +10,7 @@ import {
   Calendar,
   Sparkles,
   MapPin,
-  MessageCircle
+  ChevronRight
 } from "lucide-react";
 
 export default function Navbar({
@@ -25,7 +25,7 @@ export default function Navbar({
 
   useEffect(() => {
     const handleScroll = () => {
-      setScrolled(window.scrollY > 30);
+      setScrolled(window.scrollY > 25);
     };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
@@ -64,11 +64,11 @@ export default function Navbar({
           right: 0,
           height: "var(--nav-height)",
           zIndex: 100,
-          transition: "all 0.4s cubic-bezier(0.16, 1, 0.3, 1)",
-          background: scrolled ? "var(--bg-glass)" : "rgba(7, 10, 18, 0.4)",
+          transition: "all 0.35s cubic-bezier(0.16, 1, 0.3, 1)",
+          background: scrolled ? "var(--bg-glass)" : "rgba(7, 10, 18, 0.65)",
           backdropFilter: "blur(20px)",
           WebkitBackdropFilter: "blur(20px)",
-          borderBottom: scrolled ? "1px solid var(--border-glass)" : "1px solid transparent",
+          borderBottom: scrolled ? "1px solid var(--border-glass)" : "1px solid rgba(255, 255, 255, 0.05)",
           boxShadow: scrolled ? "var(--shadow-card)" : "none"
         }}
       >
@@ -79,17 +79,19 @@ export default function Navbar({
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: "20px"
+            gap: "16px"
           }}
         >
-          {/* Logo & Identity */}
+          {/* Logo & Brand Identity (No Wrap, Fixed Shrink) */}
           <a
             href="#"
             style={{
               display: "flex",
               alignItems: "center",
               gap: "12px",
-              textDecoration: "none"
+              textDecoration: "none",
+              flexShrink: 0,
+              whiteSpace: "nowrap"
             }}
           >
             <div
@@ -103,21 +105,23 @@ export default function Navbar({
                 alignItems: "center",
                 justifyContent: "center",
                 color: "var(--accent-gold)",
-                boxShadow: "0 0 15px rgba(245, 158, 11, 0.2)"
+                boxShadow: "0 0 15px rgba(245, 158, 11, 0.2)",
+                flexShrink: 0
               }}
             >
-              <Glasses size={26} strokeWidth={2.2} />
+              <Glasses size={24} strokeWidth={2.2} />
             </div>
             <div>
               <div
                 style={{
                   fontFamily: "var(--font-heading)",
-                  fontSize: "1.35rem",
+                  fontSize: "1.25rem",
                   fontWeight: 800,
                   letterSpacing: "-0.01em",
                   display: "flex",
                   alignItems: "center",
-                  gap: "6px"
+                  gap: "6px",
+                  lineHeight: 1.1
                 }}
               >
                 <span>BISMILLAH</span>
@@ -127,9 +131,10 @@ export default function Navbar({
                 style={{
                   fontSize: "0.68rem",
                   color: "var(--text-secondary)",
-                  letterSpacing: "0.15em",
+                  letterSpacing: "0.14em",
                   textTransform: "uppercase",
-                  fontWeight: 600
+                  fontWeight: 600,
+                  marginTop: "3px"
                 }}
               >
                 Vision Care & Optical Studio
@@ -137,12 +142,13 @@ export default function Navbar({
             </div>
           </a>
 
-          {/* Desktop Navigation Links */}
+          {/* Desktop Navigation Links (Clean, No-Wrap, Centered) */}
           <nav
             style={{
               display: "none",
               alignItems: "center",
-              gap: "28px"
+              gap: "clamp(16px, 2vw, 28px)",
+              flexShrink: 0
             }}
             className="desktop-nav"
           >
@@ -152,33 +158,45 @@ export default function Navbar({
                 href={link.href}
                 onClick={(e) => scrollToSection(e, link.href)}
                 style={{
-                  fontSize: "0.92rem",
+                  fontSize: "0.9rem",
                   fontWeight: 600,
                   color: "var(--text-primary)",
-                  position: "relative",
-                  transition: "color 0.2s ease"
+                  whiteSpace: "nowrap",
+                  flexShrink: 0,
+                  padding: "8px 12px",
+                  borderRadius: "var(--radius-sm)",
+                  transition: "all 0.2s ease"
                 }}
-                className="nav-link"
+                className="nav-link-pill"
               >
                 {link.label}
               </a>
             ))}
           </nav>
 
-          {/* Right Action Buttons */}
-          <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          {/* Right Action Section */}
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: "10px",
+              flexShrink: 0
+            }}
+          >
             {/* Live Store Status Badge */}
             <div
               style={{
                 display: "none",
                 alignItems: "center",
                 gap: "8px",
-                padding: "6px 12px",
+                padding: "6px 14px",
                 borderRadius: "var(--radius-full)",
                 background: isOpenNow ? "rgba(16, 185, 129, 0.12)" : "rgba(239, 68, 68, 0.12)",
                 border: `1px solid ${isOpenNow ? "rgba(16, 185, 129, 0.3)" : "rgba(239, 68, 68, 0.3)"}`,
                 fontSize: "0.78rem",
-                fontWeight: 600
+                fontWeight: 600,
+                whiteSpace: "nowrap",
+                flexShrink: 0
               }}
               className="store-status-badge"
             >
@@ -187,46 +205,37 @@ export default function Navbar({
                   width: "8px",
                   height: "8px",
                   borderRadius: "50%",
-                  background: isOpenNow ? "#10b981" : "#ef4444"
+                  background: isOpenNow ? "#10b981" : "#ef4444",
+                  flexShrink: 0
                 }}
                 className={isOpenNow ? "pulse-online" : ""}
               />
-              <span style={{ color: isOpenNow ? "#10b981" : "#ef4444" }}>
+              <span style={{ color: isOpenNow ? "#10b981" : "#ef4444", whiteSpace: "nowrap" }}>
                 {isOpenNow ? "Store Open" : "Store Closed"}
               </span>
             </div>
 
-            {/* Quick Call Button */}
+            {/* Quick Call Button (Visible on wide screens) */}
             <a
               href={`tel:${storeInfo?.phoneRaw || storeInfo?.phone?.replace(/[^0-9+]/g, "")}`}
-              className="btn-secondary"
+              className="btn-secondary desktop-call-btn"
               style={{
                 padding: "8px 16px",
-                fontSize: "0.85rem",
-                display: "none"
+                fontSize: "0.82rem",
+                display: "none",
+                gap: "8px",
+                whiteSpace: "nowrap",
+                flexShrink: 0
               }}
-              className="desktop-call-btn"
+              title="Direct Hotline"
             >
               <Phone size={14} color="var(--accent-emerald)" />
-              <span>{storeInfo?.phone}</span>
+              <span style={{ whiteSpace: "nowrap" }}>{storeInfo?.phone}</span>
             </a>
 
-            {/* Book Exam CTA */}
-            <button
-              onClick={onOpenAppointment}
-              className="btn-primary"
-              style={{
-                padding: "9px 18px",
-                fontSize: "0.85rem",
-                display: "none"
-              }}
-              id="book-exam-nav-btn"
-            >
-              <Calendar size={15} />
-              <span>Book Eye Exam</span>
-            </button>
 
-            {/* Theme Toggle */}
+
+            {/* Dark / Light Theme Toggle */}
             <button
               onClick={onToggleTheme}
               style={{
@@ -239,7 +248,8 @@ export default function Navbar({
                 background: "rgba(255, 255, 255, 0.05)",
                 border: "1px solid var(--border-glass)",
                 color: "var(--text-primary)",
-                transition: "all 0.2s ease"
+                transition: "all 0.2s ease",
+                flexShrink: 0
               }}
               aria-label="Toggle dark/light mode"
               title="Toggle theme"
@@ -247,7 +257,7 @@ export default function Navbar({
               {theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}
             </button>
 
-            {/* Mobile Menu Toggle */}
+            {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
               style={{
@@ -259,7 +269,8 @@ export default function Navbar({
                 justifyContent: "center",
                 background: "rgba(255, 255, 255, 0.05)",
                 border: "1px solid var(--border-glass)",
-                color: "var(--text-primary)"
+                color: "var(--text-primary)",
+                flexShrink: 0
               }}
               className="mobile-menu-toggle"
               aria-label="Toggle navigation menu"
@@ -284,7 +295,7 @@ export default function Navbar({
             zIndex: 99,
             display: "flex",
             flexDirection: "column",
-            gap: "16px",
+            gap: "14px",
             boxShadow: "var(--shadow-dropdown)"
           }}
           className="animate-slide-up"
@@ -298,18 +309,28 @@ export default function Navbar({
                 fontSize: "1.05rem",
                 fontWeight: 600,
                 color: "var(--text-primary)",
-                padding: "8px 0",
-                borderBottom: "1px solid var(--border-glass)"
+                padding: "10px 14px",
+                borderRadius: "var(--radius-sm)",
+                background: "rgba(255,255,255,0.03)",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "space-between"
               }}
             >
-              {link.label}
+              <span>{link.label}</span>
+              <ChevronRight size={16} color="var(--accent-cyan)" />
             </a>
           ))}
 
           <a
             href={`tel:${storeInfo?.phoneRaw || storeInfo?.phone?.replace(/[^0-9+]/g, "")}`}
             className="btn-secondary"
-            style={{ marginTop: "6px", justifyContent: "center" }}
+            style={{
+              marginTop: "8px",
+              justifyContent: "center",
+              padding: "12px",
+              whiteSpace: "nowrap"
+            }}
           >
             <Phone size={16} color="var(--accent-emerald)" />
             <span>Call {storeInfo?.phone}</span>
@@ -321,7 +342,11 @@ export default function Navbar({
               onOpenAppointment();
             }}
             className="btn-primary"
-            style={{ marginTop: "4px" }}
+            style={{
+              marginTop: "4px",
+              padding: "13px",
+              whiteSpace: "nowrap"
+            }}
           >
             <Calendar size={18} />
             <span>Book Free Eye Exam</span>
@@ -330,7 +355,13 @@ export default function Navbar({
       )}
 
       <style>{`
-        @media (min-width: 900px) {
+        .nav-link-pill:hover {
+          color: var(--accent-cyan-light) !important;
+          background: rgba(6, 182, 212, 0.08);
+        }
+
+        /* Clean responsive breakpoints preventing squishing */
+        @media (min-width: 1024px) {
           .desktop-nav {
             display: flex !important;
           }
@@ -343,12 +374,12 @@ export default function Navbar({
           .store-status-badge {
             display: inline-flex !important;
           }
+        }
+
+        @media (min-width: 1240px) {
           .desktop-call-btn {
             display: inline-flex !important;
           }
-        }
-        .nav-link:hover {
-          color: var(--accent-cyan-light) !important;
         }
       `}</style>
     </>

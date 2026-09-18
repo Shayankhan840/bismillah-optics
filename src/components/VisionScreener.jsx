@@ -15,7 +15,7 @@ import {
 
 export default function VisionScreener({ onOpenAppointment }) {
   const [activeTab, setActiveTab] = useState("acuity"); // acuity, astigmatism, duochrome, color
-  
+
   // Acuity test state
   const acuityLevels = [
     { level: 1, size: 68, direction: "right", score: "20/70" },
@@ -59,7 +59,7 @@ export default function VisionScreener({ onOpenAppointment }) {
   };
 
   return (
-    <section id="vision-screener" className="section-wrapper" style={{ background: "rgba(8, 12, 22, 0.6)" }}>
+    <section id="vision-screener" className="section-wrapper" style={{ background: "var(--bg-section-alt)" }}>
       <div className="container">
         {/* Heading */}
         <div className="section-heading-group">
@@ -91,24 +91,30 @@ export default function VisionScreener({ onOpenAppointment }) {
             { id: "astigmatism", label: "2. Astigmatism Dial" },
             { id: "duochrome", label: "3. Duochrome Balance" },
             { id: "color", label: "4. Color Vision Plate" }
-          ].map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              style={{
-                padding: "10px 20px",
-                borderRadius: "var(--radius-full)",
-                fontSize: "0.85rem",
-                fontWeight: 700,
-                background: activeTab === tab.id ? "var(--accent-cyan)" : "rgba(255,255,255,0.05)",
-                color: activeTab === tab.id ? "#000000" : "var(--text-secondary)",
-                border: activeTab === tab.id ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
-                transition: "all 0.2s ease"
-              }}
-            >
-              {tab.label}
-            </button>
-          ))}
+          ].map((tab) => {
+            const isActive = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                onClick={() => setActiveTab(tab.id)}
+                style={{
+                  padding: "10px 20px",
+                  borderRadius: "var(--radius-full)",
+                  fontSize: "0.85rem",
+                  fontWeight: 700,
+                  background: isActive ? "var(--accent-cyan)" : "var(--bg-button-inactive)",
+                  color: isActive ? "#000000" : "var(--text-secondary)",
+                  border: isActive ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
+                  boxShadow: isActive ? "0 4px 14px rgba(6, 182, 212, 0.3)" : "0 2px 5px rgba(0,0,0,0.03)",
+                  transition: "all 0.2s ease",
+                  whiteSpace: "nowrap",
+                  flexShrink: 0
+                }}
+              >
+                {tab.label}
+              </button>
+            );
+          })}
         </div>
 
         {/* Screening Card Container */}
@@ -128,10 +134,10 @@ export default function VisionScreener({ onOpenAppointment }) {
           {activeTab === "acuity" && (
             <div>
               <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "6px" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "6px" }}>
                   Tumbling 'E' Visual Acuity Test
                 </h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
                   Hold your phone or sit approximately 1 arm-length (about 60cm) from the screen. Cover one eye and choose which direction the 'E' prongs are pointing.
                 </p>
               </div>
@@ -145,10 +151,11 @@ export default function VisionScreener({ onOpenAppointment }) {
                       height: "160px",
                       borderRadius: "16px",
                       background: "#ffffff",
+                      border: "1px solid var(--border-glass)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
-                      boxShadow: "0 0 30px rgba(255,255,255,0.15)"
+                      boxShadow: "0 8px 24px rgba(0, 0, 0, 0.08)"
                     }}
                   >
                     <span
@@ -174,7 +181,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                     </span>
                   </div>
 
-                  <div style={{ fontSize: "0.82rem", color: "var(--text-muted)" }}>
+                  <div style={{ fontSize: "0.85rem", color: "var(--text-muted)", fontWeight: 600 }}>
                     Step {acuityIndex + 1} of {acuityLevels.length}
                   </div>
 
@@ -234,11 +241,11 @@ export default function VisionScreener({ onOpenAppointment }) {
                   <h4 style={{ fontSize: "1.4rem", fontWeight: 800, marginBottom: "8px" }}>
                     Estimated Visual Acuity: <span className="text-gradient-cyan">{acuityScore}</span>
                   </h4>
-                  <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)", maxWidth: "480px", margin: "0 auto 24px auto" }}>
+                  <p style={{ fontSize: "0.92rem", color: "var(--text-secondary)", maxWidth: "480px", margin: "0 auto 24px auto" }}>
                     Your visual sharpness is tested at {acuityScore}. For a certified prescription and computerized
                     refraction testing, book a complimentary exam at our Bismillah Optics clinic.
                   </p>
-                  <div style={{ display: "flex", gap: "12px", justifyContent: "center" }}>
+                  <div style={{ display: "flex", gap: "12px", justifyContent: "center", flexWrap: "wrap" }}>
                     <button onClick={handleResetAcuity} className="btn-secondary">
                       <RotateCcw size={16} />
                       <span>Retest</span>
@@ -257,11 +264,11 @@ export default function VisionScreener({ onOpenAppointment }) {
           {activeTab === "astigmatism" && (
             <div>
               <div style={{ textAlign: "center", marginBottom: "24px" }}>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "6px" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "6px" }}>
                   Astigmatism Sunburst Dial Test
                 </h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
-                  Look at the center white circle below with one eye at a time. Do all radiating spokes appear
+                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
+                  Look at the center circle below with one eye at a time. Do all radiating spokes appear
                   equally sharp, dark, and clear? Or do some lines appear bolder/darker than others?
                 </p>
               </div>
@@ -269,8 +276,8 @@ export default function VisionScreener({ onOpenAppointment }) {
               {/* Radial spokes SVG */}
               <div style={{ display: "flex", justifyContent: "center", marginBottom: "28px" }}>
                 <svg viewBox="0 0 240 240" style={{ width: "220px", height: "220px" }}>
-                  <circle cx="120" cy="120" r="115" fill="#0f172a" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
-                  {/* Draw 12 spokes */}
+                  <circle cx="120" cy="120" r="115" fill="var(--bg-surface-elevated)" stroke="var(--border-glass)" strokeWidth="2" />
+                  {/* 12 spokes */}
                   {[...Array(12)].map((_, i) => {
                     const angle = (i * 30 * Math.PI) / 180;
                     const x1 = 120 + 20 * Math.cos(angle);
@@ -284,13 +291,13 @@ export default function VisionScreener({ onOpenAppointment }) {
                         y1={y1}
                         x2={x2}
                         y2={y2}
-                        stroke="#ffffff"
+                        stroke="var(--text-primary)"
                         strokeWidth="3.5"
                         strokeLinecap="round"
                       />
                     );
                   })}
-                  <circle cx="120" cy="120" r="14" fill="#38bdf8" />
+                  <circle cx="120" cy="120" r="14" fill="var(--accent-cyan)" />
                   <circle cx="120" cy="120" r="5" fill="#ffffff" />
                 </svg>
               </div>
@@ -300,28 +307,30 @@ export default function VisionScreener({ onOpenAppointment }) {
                 <button
                   onClick={() => setAstigmatismResult("normal")}
                   style={{
-                    padding: "12px 18px",
+                    padding: "14px 18px",
                     borderRadius: "var(--radius-sm)",
-                    background: astigmatismResult === "normal" ? "rgba(16, 185, 129, 0.2)" : "rgba(255,255,255,0.04)",
-                    border: astigmatismResult === "normal" ? "1px solid var(--accent-emerald)" : "1px solid var(--border-glass)",
+                    background: astigmatismResult === "normal" ? "rgba(16, 185, 129, 0.18)" : "var(--bg-button-inactive)",
+                    border: astigmatismResult === "normal" ? "1px solid var(--accent-emerald)" : "1px solid var(--border-inactive)",
                     color: "var(--text-primary)",
                     fontWeight: 600,
-                    textAlign: "left"
+                    textAlign: "left",
+                    boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                   }}
                 >
-                  ✔ All lines appear uniformly sharp and equally black.
+                  ✔ All lines appear uniformly sharp and equally clear.
                 </button>
 
                 <button
                   onClick={() => setAstigmatismResult("astigmatic")}
                   style={{
-                    padding: "12px 18px",
+                    padding: "14px 18px",
                     borderRadius: "var(--radius-sm)",
-                    background: astigmatismResult === "astigmatic" ? "rgba(245, 158, 11, 0.2)" : "rgba(255,255,255,0.04)",
-                    border: astigmatismResult === "astigmatic" ? "1px solid var(--accent-gold)" : "1px solid var(--border-glass)",
+                    background: astigmatismResult === "astigmatic" ? "rgba(245, 158, 11, 0.18)" : "var(--bg-button-inactive)",
+                    border: astigmatismResult === "astigmatic" ? "1px solid var(--accent-gold)" : "1px solid var(--border-inactive)",
                     color: "var(--text-primary)",
                     fontWeight: 600,
-                    textAlign: "left"
+                    textAlign: "left",
+                    boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                   }}
                 >
                   ⚠ Some lines look noticeably bolder, darker or more blurred.
@@ -335,7 +344,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                       Great! No significant astigmatism detected in this quick screening.
                     </p>
                   ) : (
-                    <p style={{ color: "var(--accent-gold-light)", fontWeight: 700 }}>
+                    <p style={{ color: "var(--accent-gold)", fontWeight: 700 }}>
                       Notice: You may have slight corneal astigmatism. We recommend cylindrical toric lenses.
                     </p>
                   )}
@@ -348,10 +357,10 @@ export default function VisionScreener({ onOpenAppointment }) {
           {activeTab === "duochrome" && (
             <div>
               <div style={{ textAlign: "center", marginBottom: "20px" }}>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "6px" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "6px" }}>
                   Duochrome Red-Green Refraction Balance
                 </h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
                   Different wavelengths of light focus at slightly different distances inside the eye. Look at the letters
                   below: which side appears clearer or sharper?
                 </p>
@@ -365,13 +374,14 @@ export default function VisionScreener({ onOpenAppointment }) {
                   borderRadius: "var(--radius-md)",
                   overflow: "hidden",
                   height: "180px",
-                  marginBottom: "24px"
+                  marginBottom: "24px",
+                  boxShadow: "0 8px 24px rgba(0,0,0,0.12)"
                 }}
               >
                 {/* Red Side */}
                 <div
                   style={{
-                    background: "#b91c1c",
+                    background: "#dc2626",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
@@ -379,8 +389,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                     color: "#000000",
                     fontWeight: 900,
                     fontSize: "2.5rem",
-                    letterSpacing: "0.2em",
-                    textShadow: "0 0 1px rgba(0,0,0,0.5)"
+                    letterSpacing: "0.2em"
                   }}
                 >
                   <span>O C D</span>
@@ -390,7 +399,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                 {/* Green Side */}
                 <div
                   style={{
-                    background: "#15803d",
+                    background: "#16a34a",
                     display: "flex",
                     flexDirection: "column",
                     alignItems: "center",
@@ -398,8 +407,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                     color: "#000000",
                     fontWeight: 900,
                     fontSize: "2.5rem",
-                    letterSpacing: "0.2em",
-                    textShadow: "0 0 1px rgba(0,0,0,0.5)"
+                    letterSpacing: "0.2em"
                   }}
                 >
                   <span>O C D</span>
@@ -408,17 +416,18 @@ export default function VisionScreener({ onOpenAppointment }) {
               </div>
 
               {/* Duochrome Selection */}
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "10px" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: "10px" }}>
                 <button
                   onClick={() => setDuochromeResult("red")}
                   style={{
                     padding: "12px",
                     borderRadius: "var(--radius-sm)",
-                    background: duochromeResult === "red" ? "rgba(185, 28, 28, 0.3)" : "rgba(255,255,255,0.04)",
-                    border: duochromeResult === "red" ? "1px solid #ef4444" : "1px solid var(--border-glass)",
+                    background: duochromeResult === "red" ? "rgba(220, 38, 38, 0.2)" : "var(--bg-button-inactive)",
+                    border: duochromeResult === "red" ? "1px solid #ef4444" : "1px solid var(--border-inactive)",
                     color: "var(--text-primary)",
                     fontSize: "0.85rem",
-                    fontWeight: 600
+                    fontWeight: 600,
+                    boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                   }}
                 >
                   🔴 Letters on RED are sharper (Slight Myopia)
@@ -428,11 +437,12 @@ export default function VisionScreener({ onOpenAppointment }) {
                   style={{
                     padding: "12px",
                     borderRadius: "var(--radius-sm)",
-                    background: duochromeResult === "equal" ? "rgba(56, 189, 248, 0.3)" : "rgba(255,255,255,0.04)",
-                    border: duochromeResult === "equal" ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
+                    background: duochromeResult === "equal" ? "rgba(6, 182, 212, 0.2)" : "var(--bg-button-inactive)",
+                    border: duochromeResult === "equal" ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
                     color: "var(--text-primary)",
                     fontSize: "0.85rem",
-                    fontWeight: 600
+                    fontWeight: 600,
+                    boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                   }}
                 >
                   ⚖ Both sides appear equally clear (Balanced)
@@ -442,11 +452,12 @@ export default function VisionScreener({ onOpenAppointment }) {
                   style={{
                     padding: "12px",
                     borderRadius: "var(--radius-sm)",
-                    background: duochromeResult === "green" ? "rgba(21, 128, 61, 0.3)" : "rgba(255,255,255,0.04)",
-                    border: duochromeResult === "green" ? "1px solid #10b981" : "1px solid var(--border-glass)",
+                    background: duochromeResult === "green" ? "rgba(22, 163, 74, 0.2)" : "var(--bg-button-inactive)",
+                    border: duochromeResult === "green" ? "1px solid #16a34a" : "1px solid var(--border-inactive)",
                     color: "var(--text-primary)",
                     fontSize: "0.85rem",
-                    fontWeight: 600
+                    fontWeight: 600,
+                    boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                   }}
                 >
                   🟢 Letters on GREEN are sharper (Hyperopia)
@@ -459,10 +470,10 @@ export default function VisionScreener({ onOpenAppointment }) {
           {activeTab === "color" && (
             <div>
               <div style={{ textAlign: "center", marginBottom: "20px" }}>
-                <h3 style={{ fontSize: "1.2rem", fontWeight: 700, marginBottom: "6px" }}>
+                <h3 style={{ fontSize: "1.25rem", fontWeight: 700, marginBottom: "6px" }}>
                   Ishihara Pseudoisochromatic Color Plate
                 </h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>
+                <p style={{ fontSize: "0.9rem", color: "var(--text-secondary)" }}>
                   What two-digit number do you see embedded within the optical colored dots below?
                 </p>
               </div>
@@ -479,7 +490,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                     alignItems: "center",
                     justifyContent: "center",
                     position: "relative",
-                    boxShadow: "0 0 30px rgba(74, 222, 128, 0.25)"
+                    boxShadow: "0 8px 30px rgba(74, 222, 128, 0.25)"
                   }}
                 >
                   <span
@@ -489,7 +500,7 @@ export default function VisionScreener({ onOpenAppointment }) {
                       fontWeight: 900,
                       color: "#ea580c",
                       letterSpacing: "4px",
-                      opacity: 0.85
+                      opacity: 0.9
                     }}
                   >
                     74
@@ -498,7 +509,7 @@ export default function VisionScreener({ onOpenAppointment }) {
               </div>
 
               {/* Number guess options */}
-              <div style={{ display: "flex", gap: "10px", justifyContent: "center", marginBottom: "20px" }}>
+              <div style={{ display: "flex", gap: "10px", justifyContent: "center", marginBottom: "20px", flexWrap: "wrap" }}>
                 {["74", "21", "12", "I don't see any number"].map((opt) => (
                   <button
                     key={opt}
@@ -509,11 +520,12 @@ export default function VisionScreener({ onOpenAppointment }) {
                     style={{
                       padding: "10px 18px",
                       borderRadius: "var(--radius-sm)",
-                      background: colorAnswer === opt ? "var(--accent-cyan)" : "rgba(255,255,255,0.05)",
+                      background: colorAnswer === opt ? "var(--accent-cyan)" : "var(--bg-button-inactive)",
                       color: colorAnswer === opt ? "#000" : "var(--text-primary)",
                       fontWeight: 700,
                       fontSize: "0.9rem",
-                      border: "1px solid var(--border-glass)"
+                      border: "1px solid var(--border-inactive)",
+                      boxShadow: "0 2px 6px rgba(0,0,0,0.03)"
                     }}
                   >
                     {opt}
@@ -522,7 +534,7 @@ export default function VisionScreener({ onOpenAppointment }) {
               </div>
 
               {colorResult && (
-                <div style={{ textAlign: "center", color: colorResult === "correct" ? "var(--accent-emerald)" : "var(--accent-gold-light)", fontWeight: 700 }}>
+                <div style={{ textAlign: "center", color: colorResult === "correct" ? "var(--accent-emerald)" : "var(--accent-gold)", fontWeight: 700 }}>
                   {colorResult === "correct"
                     ? "✔ Perfect! You correctly identified number 74. Normal red-green trichromatic color perception."
                     : "Notice: That plate reveals '74'. We recommend a full 38-plate Ishihara test in our store."}
@@ -544,7 +556,7 @@ export default function VisionScreener({ onOpenAppointment }) {
               gap: "14px"
             }}
           >
-            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.82rem", color: "var(--text-secondary)" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "0.85rem", color: "var(--text-secondary)" }}>
               <Sparkles size={16} color="var(--accent-gold)" />
               <span>Complimentary in-store computerized test available 7 days a week</span>
             </div>

@@ -97,7 +97,7 @@ export default function VirtualTryOn({ storeInfo }) {
   };
 
   return (
-    <section id="try-on" className="section-wrapper" style={{ background: "rgba(10, 15, 29, 0.5)" }}>
+    <section id="try-on" className="section-wrapper" style={{ background: "var(--bg-section-alt)" }}>
       <div className="container">
         {/* Section Header */}
         <div className="section-heading-group">
@@ -488,17 +488,19 @@ export default function VirtualTryOn({ storeInfo }) {
                       borderRadius: "var(--radius-full)",
                       fontSize: "0.85rem",
                       fontWeight: 600,
-                      background: faceShape === shape.id ? "var(--accent-cyan)" : "rgba(255,255,255,0.05)",
-                      color: faceShape === shape.id ? "#000000" : "var(--text-primary)",
-                      border: faceShape === shape.id ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
-                      transition: "all 0.2s ease"
+                      background: faceShape === shape.id ? "var(--accent-cyan)" : "var(--bg-button-inactive)",
+                      color: faceShape === shape.id ? "#000000" : "var(--text-secondary)",
+                      border: faceShape === shape.id ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
+                      transition: "all 0.2s ease",
+                      whiteSpace: "nowrap",
+                      flexShrink: 0
                     }}
                   >
                     {shape.label}
                   </button>
                 ))}
               </div>
-              <p style={{ fontSize: "0.85rem", color: "var(--accent-gold-light)", fontStyle: "italic" }}>
+              <p style={{ fontSize: "0.85rem", color: "var(--accent-gold)", fontStyle: "italic" }}>
                 💡 {faceShapes.find((s) => s.id === faceShape)?.tip}
               </p>
             </div>
@@ -520,8 +522,8 @@ export default function VirtualTryOn({ storeInfo }) {
                       style={{
                         padding: "14px 18px",
                         borderRadius: "var(--radius-sm)",
-                        background: isSelected ? "rgba(6, 182, 212, 0.14)" : "rgba(255,255,255,0.03)",
-                        border: isSelected ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)",
+                        background: isSelected ? "rgba(6, 182, 212, 0.14)" : "var(--bg-button-inactive)",
+                        border: isSelected ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "space-between",
@@ -564,13 +566,15 @@ export default function VirtualTryOn({ storeInfo }) {
                         display: "flex",
                         alignItems: "center",
                         gap: "6px",
-                        padding: "6px 12px",
+                        padding: "6px 14px",
                         borderRadius: "var(--radius-full)",
-                        background: frameColor === color.id ? "rgba(255,255,255,0.15)" : "rgba(255,255,255,0.03)",
-                        border: frameColor === color.id ? "1px solid var(--accent-gold)" : "1px solid var(--border-glass)",
+                        background: frameColor === color.id ? "rgba(245, 158, 11, 0.2)" : "var(--bg-button-inactive)",
+                        border: frameColor === color.id ? "1px solid var(--accent-gold)" : "1px solid var(--border-inactive)",
                         fontSize: "0.8rem",
                         fontWeight: 600,
-                        color: "var(--text-primary)"
+                        color: "var(--text-primary)",
+                        whiteSpace: "nowrap",
+                        flexShrink: 0
                       }}
                     >
                       <span
@@ -601,9 +605,11 @@ export default function VirtualTryOn({ storeInfo }) {
                         borderRadius: "var(--radius-full)",
                         fontSize: "0.8rem",
                         fontWeight: 600,
-                        background: lensTint === tint.id ? "rgba(6, 182, 212, 0.2)" : "rgba(255,255,255,0.04)",
-                        color: lensTint === tint.id ? "var(--accent-cyan-light)" : "var(--text-secondary)",
-                        border: lensTint === tint.id ? "1px solid var(--accent-cyan)" : "1px solid var(--border-glass)"
+                        background: lensTint === tint.id ? "rgba(6, 182, 212, 0.2)" : "var(--bg-button-inactive)",
+                        color: lensTint === tint.id ? "var(--accent-cyan)" : "var(--text-secondary)",
+                        border: lensTint === tint.id ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
+                        whiteSpace: "nowrap",
+                        flexShrink: 0
                       }}
                     >
                       {tint.name}
