@@ -335,21 +335,6 @@ export default function Navbar({
             <span>Call {storeInfo?.phone}</span>
           </a>
 
-          <button
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onOpenAppointment();
-            }}
-            className="btn-primary"
-            style={{
-              marginTop: "4px",
-              padding: "13px",
-              whiteSpace: "nowrap"
-            }}
-          >
-            <Calendar size={18} />
-            <span>Book Free Eye Exam</span>
-          </button>
         </div>
       )}
 

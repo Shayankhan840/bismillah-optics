@@ -516,31 +516,33 @@ export default function VirtualTryOn({ storeInfo }) {
                     <div
                       key={frame.id}
                       onClick={() => setSelectedFrame(frame.id)}
+                      className={`treatment-card ${isSelected ? "is-selected" : ""}`}
                       style={{
-                        padding: "14px 18px",
-                        borderRadius: "var(--radius-sm)",
-                        background: isSelected ? "rgba(6, 182, 212, 0.14)" : "var(--bg-button-inactive)",
-                        border: isSelected ? "1px solid var(--accent-cyan)" : "1px solid var(--border-inactive)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "space-between",
-                        cursor: "pointer",
-                        transition: "all 0.2s ease"
+                        borderColor: isSelected ? "var(--accent-cyan)" : "var(--border-inactive)",
+                        background: isSelected ? "rgba(6, 182, 212, 0.12)" : "var(--bg-button-inactive)"
                       }}
                     >
-                      <div>
-                        <div style={{ fontWeight: 700, fontSize: "0.92rem" }}>{frame.name}</div>
-                        <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", display: "flex", gap: "10px", marginTop: "3px" }}>
+                      <div className="treatment-content">
+                        <div style={{ fontWeight: 700, fontSize: "0.92rem", color: "var(--text-primary)" }}>{frame.name}</div>
+                        <div style={{ fontSize: "0.78rem", color: "var(--text-muted)", display: "flex", flexWrap: "wrap", gap: "8px", marginTop: "3px" }}>
                           <span>Material: {frame.material}</span>
                           {isRecommended && (
-                            <span style={{ color: "var(--accent-emerald)", fontWeight: 700 }}>
+                            <span style={{ color: "var(--accent-emerald)", fontWeight: 700, whiteSpace: "nowrap" }}>
                               ✓ Recommended For Your Face
                             </span>
                           )}
                         </div>
                       </div>
-                      <div style={{ fontSize: "0.78rem", color: "var(--accent-cyan-light)", fontWeight: 700 }}>
-                        {isSelected ? "Selected" : "Select"}
+                      <div
+                        className={`treatment-indicator ${isSelected ? "selected" : "unselected"}`}
+                        style={{
+                          background: isSelected ? "var(--accent-cyan)" : "rgba(255, 255, 255, 0.05)",
+                          color: isSelected ? "#060911" : "var(--text-muted)",
+                          boxShadow: isSelected ? "0 2px 10px rgba(6, 182, 212, 0.35)" : "none"
+                        }}
+                      >
+                        {isSelected && <CheckCircle2 size={13} strokeWidth={2.6} />}
+                        <span>{isSelected ? "Selected" : "Select"}</span>
                       </div>
                     </div>
                   );

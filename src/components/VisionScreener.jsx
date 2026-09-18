@@ -557,12 +557,13 @@ export default function VisionScreener({ onOpenAppointment }) {
         }
 
         .screener-tab-btn {
-          padding: 10px 18px;
+          padding: 9px 18px;
           border-radius: var(--radius-full);
           font-size: 0.85rem;
           font-weight: 700;
           transition: all 0.2s ease;
           white-space: nowrap;
+          flex-shrink: 0;
         }
 
         .screener-card {
@@ -571,31 +572,32 @@ export default function VisionScreener({ onOpenAppointment }) {
 
         @media (max-width: 768px) {
           .screener-card {
-            padding: 26px 20px !important;
+            padding: 24px 18px !important;
           }
         }
 
         @media (max-width: 640px) {
           .screener-tabs-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            justify-content: flex-start;
+            padding: 4px 4px 10px 4px;
+            margin-bottom: 20px;
             gap: 8px;
-            margin-bottom: 24px;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+          }
+          .screener-tabs-container::-webkit-scrollbar {
+            display: none;
           }
           .screener-tab-btn {
-            padding: 8px 10px;
-            font-size: 0.78rem;
-            white-space: normal;
-            text-align: center;
+            padding: 8px 14px;
+            font-size: 0.8rem;
+            white-space: nowrap;
           }
           .screener-card {
-            padding: 20px 14px !important;
-          }
-        }
-
-        @media (max-width: 380px) {
-          .screener-tabs-container {
-            grid-template-columns: 1fr;
+            padding: 18px 14px !important;
           }
         }
       `}</style>

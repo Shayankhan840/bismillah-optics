@@ -146,10 +146,12 @@ h6 {
   line-height: 1.2;
   letter-spacing: -0.02em;
   color: var(--text-primary);
+  text-wrap: balance;
 }
 
 p {
   color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
 a {
@@ -214,32 +216,32 @@ select {
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
 }
 
-/* Primary Glass Button */
+/* Primary Luxury Button */
 .btn-primary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 13px 28px;
-  font-size: 0.95rem;
+  gap: 9px;
+  padding: 12px 24px;
+  font-size: 0.92rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
-  color: #070a12;
-  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 50%, #d97706 100%);
+  letter-spacing: 0.015em;
+  color: #080c14;
+  background: linear-gradient(135deg, #fde68a 0%, #f59e0b 50%, #d97706 100%);
   border-radius: var(--radius-full);
-  box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.45);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(245, 158, 11, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(254, 240, 138, 0.6);
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 15px 35px -5px rgba(245, 158, 11, 0.6);
-  filter: brightness(1.08);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.6);
+  filter: brightness(1.05);
 }
 
 .btn-primary:active {
@@ -251,9 +253,9 @@ select {
   position: absolute;
   top: 0;
   left: -120%;
-  width: 60%;
+  width: 50%;
   height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
   transform: skewX(-25deg);
   transition: 0.6s ease;
 }
@@ -262,22 +264,53 @@ select {
   left: 180%;
 }
 
+/* Laser Cyan Button */
+.btn-laser {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 24px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+  border-radius: var(--radius-full);
+  box-shadow: 0 4px 18px rgba(2, 132, 199, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-laser:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(2, 132, 199, 0.5);
+  filter: brightness(1.08);
+}
+
+.btn-laser:active {
+  transform: translateY(1px);
+}
+
 /* Secondary Optical Button */
 .btn-secondary {
   position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 26px;
-  font-size: 0.95rem;
+  gap: 9px;
+  padding: 12px 22px;
+  font-size: 0.92rem;
   font-weight: 600;
   color: var(--text-primary);
   background: var(--bg-button-inactive);
   backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
   border: 1px solid var(--border-glass);
   border-radius: var(--radius-full);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   white-space: nowrap;
   flex-shrink: 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
@@ -287,34 +320,129 @@ select {
   transform: translateY(-2px);
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
-  box-shadow: 0 10px 25px -5px rgba(6, 182, 212, 0.25);
+  box-shadow: 0 6px 20px -4px rgba(6, 182, 212, 0.3);
 }
 
 .btn-secondary:active {
   transform: translateY(1px);
 }
 
-/* WhatsApp Button */
+/* WhatsApp Concierge Button */
 .btn-whatsapp {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 10px;
-  padding: 12px 24px;
+  gap: 9px;
+  padding: 11px 22px;
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: #ffffff;
   font-weight: 700;
+  font-size: 0.9rem;
   border-radius: var(--radius-full);
-  box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.4);
-  transition: all 0.3s ease;
+  box-shadow: 0 4px 18px rgba(16, 185, 129, 0.35);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.25s ease;
   white-space: nowrap;
   flex-shrink: 0;
 }
 
 .btn-whatsapp:hover {
   transform: translateY(-2px);
-  box-shadow: 0 14px 30px -5px rgba(16, 185, 129, 0.6);
-  filter: brightness(1.1);
+  box-shadow: 0 8px 24px rgba(16, 185, 129, 0.55);
+  filter: brightness(1.08);
+}
+
+/* Luxury Treatment Card (Lens Lab & Options) */
+.treatment-card {
+  position: relative;
+  padding: 15px 18px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-button-inactive);
+  border: 1px solid var(--border-inactive);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+}
+
+.treatment-card:hover {
+  border-color: rgba(245, 158, 11, 0.4);
+  background: rgba(245, 158, 11, 0.05);
+  transform: translateY(-1px);
+}
+
+.treatment-card.is-selected {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: var(--accent-gold);
+  box-shadow: 0 4px 20px -4px rgba(245, 158, 11, 0.25), inset 0 0 0 1px rgba(245, 158, 11, 0.25);
+}
+
+.treatment-content {
+  flex: 1 1 auto;
+  min-width: 0; /* Prevents flex children from overflowing */
+}
+
+.treatment-header {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.treatment-title {
+  font-weight: 700;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.treatment-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  padding: 2px 9px;
+  border-radius: var(--radius-full);
+  background: rgba(245, 158, 11, 0.18);
+  color: var(--accent-gold-light);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.treatment-desc {
+  font-size: 0.79rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.treatment-indicator {
+  flex-shrink: 0;
+  min-width: max-content;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 700;
+  transition: all 0.2s ease;
+}
+
+.treatment-indicator.selected {
+  background: var(--accent-gold);
+  color: #060911;
+  box-shadow: 0 2px 10px rgba(245, 158, 11, 0.35);
+}
+
+.treatment-indicator.unselected {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text-muted);
+  border: 1px solid var(--border-glass);
 }
 
 /* Gradients for Dark Theme */
@@ -508,9 +636,9 @@ select {
   }
 
   .btn-primary,
+  .btn-laser,
   .btn-secondary,
   .btn-whatsapp {
-    white-space: normal;
     text-align: center;
   }
 }
@@ -518,7 +646,7 @@ select {
 /* Mobile Devices (<= 480px) */
 @media (max-width: 480px) {
   :root {
-    --nav-height: 68px;
+    --nav-height: 64px;
   }
 
   .container {
@@ -530,27 +658,27 @@ select {
   }
 
   .section-badge {
-    font-size: 0.75rem;
+    font-size: 0.74rem;
     padding: 4px 12px;
     margin-bottom: 12px;
   }
 
   .section-title {
-    font-size: clamp(1.6rem, 7vw, 2.1rem);
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
     margin-bottom: 12px;
   }
 
   .section-subtitle {
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     line-height: 1.55;
   }
 
   .section-heading-group {
-    margin-bottom: 32px;
+    margin-bottom: 28px;
   }
 
   .glass-card {
-    padding: 20px 16px !important;
+    padding: 18px 14px !important;
     border-radius: var(--radius-sm);
   }
 
@@ -560,28 +688,48 @@ select {
 
   .modal-content {
     border-radius: var(--radius-md);
-    padding: 20px 16px !important;
+    padding: 18px 14px !important;
     max-height: 94vh;
   }
 
-  .btn-primary {
-    padding: 11px 20px;
-    font-size: 0.88rem;
+  .btn-primary,
+  .btn-laser {
+    padding: 10px 18px;
+    font-size: 0.86rem;
   }
 
   .btn-secondary {
-    padding: 10px 18px;
-    font-size: 0.88rem;
+    padding: 9px 16px;
+    font-size: 0.86rem;
   }
 
   .btn-whatsapp {
-    padding: 10px 18px;
-    font-size: 0.85rem;
+    padding: 9px 16px;
+    font-size: 0.84rem;
   }
 
   .glass-input {
-    padding: 11px 14px;
-    font-size: 0.9rem;
+    padding: 10px 13px;
+    font-size: 0.88rem;
+  }
+
+  /* Treatment card ergonomics on mobile */
+  .treatment-card {
+    padding: 12px 14px;
+    gap: 10px;
+  }
+
+  .treatment-title {
+    font-size: 0.88rem;
+  }
+
+  .treatment-desc {
+    font-size: 0.75rem;
+  }
+
+  .treatment-indicator {
+    padding: 4px 10px;
+    font-size: 0.74rem;
   }
 }
 
@@ -592,7 +740,12 @@ select {
   }
 
   .glass-pill {
-    font-size: 0.76rem;
-    padding: 4px 10px;
+    font-size: 0.72rem;
+    padding: 3px 8px;
+  }
+
+  .treatment-card {
+    padding: 10px 12px;
+    gap: 8px;
   }
 }
